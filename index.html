@@ -212,6 +212,39 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em;margin-right:2px}
 .visit:hover{border-color:#2f6bff;box-shadow:0 8px 22px rgba(47,107,255,.22);transform:translateY(-1px)}
 .visit .fcl{height:21px;color:var(--ink)}
 .visit .ar{font-size:17px;color:#2f6bff}
+
+/* ===== aggiornamento: schede uniformi e temi scuri ===== */
+#cards .card:nth-child(n){background:linear-gradient(160deg,#1c2040,#0b0b0f);border:1px solid #2a2f4a}
+#cards .card .lab{color:#c4cae6}
+.box{background:linear-gradient(160deg,#14162a,#0b0b0f);border:1px solid #2a2f4a;box-shadow:0 14px 40px rgba(11,11,15,.25)}
+.box .ct,.box .cap,.box .cap b{color:#fff}
+.box .cap{color:#dfe4f7}
+.box .up{color:#4ade80}
+.note{background:linear-gradient(160deg,#14162a,#0b0b0f);border:1px solid #2a2f4a;color:#c4cae6}
+details{background:linear-gradient(160deg,#14162a,#0b0b0f);border:1px solid #2a2f4a;color:#dfe4f7}
+details summary{color:#fff}
+details ul.l{color:#c4cae6}
+.scroll{background:#0f1020}
+th{background:#1b1d2b;color:#9aa6cf}
+th,td{border-bottom-color:#2a2f4a}
+td{color:#dfe4f7}
+td.pos{color:#4ade80} td.neg{color:#FB2C36}
+#mcp.mcp{background:radial-gradient(700px 320px at 90% 0,rgba(37,4,255,.5),transparent 65%),radial-gradient(600px 300px at 0 100%,rgba(0,213,255,.16),transparent 65%),linear-gradient(180deg,#0b0d1e,#05060d);border:1px solid #1d2350;box-shadow:0 20px 60px rgba(5,6,13,.35)}
+#mcp h2,#mcp h3{color:#fff}
+#mcp h3::before{background:var(--cyan);box-shadow:0 0 10px rgba(0,213,255,.7)}
+#mcp p{color:#b9c0e0}
+#mcp p a{color:#7fe6ff}
+#mcp .eyebrow{background:rgba(255,255,255,.12);color:#fff}
+#mcp .panel p,#mcp .panel li{color:#33426e}
+#mcp .panel a{color:#1f4fd6}
+#mcp .panel b{color:var(--ink)}
+.step{border:1px solid #2a2f4a;background:linear-gradient(160deg,#1b1f3d,#0b0b0f)}
+.addr{border:1px solid #2a2f4a}
+.tile.on{background:linear-gradient(135deg,#2504FF,#2f6bff);border-color:transparent;box-shadow:0 8px 22px rgba(47,107,255,.45)}
+.tile.on svg[fill="currentColor"]{color:#fff}
+.limit{border:1px solid #2a2f4a}
+#mcp .cta{background:#fff;color:var(--ink)}
+#mcp .cta:hover{background:#dbe6ff}
 </style>
 </head>
 <body>
@@ -325,7 +358,7 @@ h2 .em{width:1.05em;height:1.05em;vertical-align:-.12em;margin-right:2px}
     <h3>Il limite è la fantasia</h3>
     <p>Gli esempi sono solo un punto di partenza. L'AI legge i dati del Forecaster e li elabora con il calcolo in codice, quindi qualsiasi ragionamento che puoi scrivere come procedura sui dati si può provare, anche con più strumenti insieme. Descrivi l'idea come la spiegheresti a un collega e lascia che sia l'AI a trovare gli strumenti e a fare i conti.</p>
     <div class="chips"><span>una tua strategia da mettere alla prova</span><span>due strumenti messi a confronto</span><span>un'idea letta su un libro o in rete</span><span>una regola che usi da anni</span><span>il caso che nessuno ha mai testato</span></div>
-    <p class="small" style="margin-bottom:0">Ogni risultato è storico, senza intervallo di confidenza, e le ipotesi su costi e tasse le scegli tu.</p>
+    <p class="small" style="margin-bottom:0">Ogni risultato è storico e senza intervallo di confidenza: non è una previsione.</p>
   </div>
 
   <h3 style="margin-top:30px">Guarda il video</h3>
@@ -366,7 +399,7 @@ const plain = v => nf.format(Math.abs(Math.round(v)));
 const best = rows.reduce((a, b) => b.r > a.r ? b : a), worst = rows.reduce((a, b) => b.r < a.r ? b : a);
 $('cards').innerHTML = [
   ['<span class="g">' + Math.round(S.up / S.n * 100) + '%</span>', 'degli anni in guadagno (' + S.up + ' su ' + S.n + ')', ''],
-  ['<span class="g">' + eur(S.mean * 100) + '</span>', 'guadagno medio in 7 sedute, contro circa 25 € di una settimana normale (stima)', ''],
+  ['<span class="g">' + eur(S.mean * 100) + '</span>', 'guadagno medio in 7 sedute (normale: circa 25 €)', ''],
   ['<span class="g">' + eur(e10k(best)) + '</span> <span class="r">' + eur(e10k(worst)) + '</span>', 'anno migliore (' + best.y + ') e peggiore (' + worst.y + ')', 'sm'],
   ['<span class="r">3 anni di fila</span>', 'in perdita: 2023, 2024 e 2025', 'sm']
 ].map(c => '<div class="card"><div class="big ' + c[2] + '">' + c[0] + '</div><div class="lab">' + c[1] + '</div></div>').join('');
@@ -386,14 +419,14 @@ $('cards').innerHTML = [
     geo = { m, slot };
     let s = '<defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd48a"/><stop offset="1" stop-color="#0a9a55"/></linearGradient></defs>';
     [-400, 0, 400, 800].forEach(t => {
-      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#9fb0d8' : '#dde4f3') + '"/>';
-      s += '<text x="' + (m.l - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="#4a5a86" font-size="12" font-weight="600">' + nf.format(t) + '</text>';
+      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#5a6491' : '#2a2f4a') + '"/>';
+      s += '<text x="' + (m.l - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="#9aa6cf" font-size="12" font-weight="600">' + nf.format(t) + '</text>';
     });
     const step = small ? 8 : 4;
     rows.forEach((r, i) => {
       const v = e10k(r), x = m.l + i * slot + (slot - bw) / 2, y0 = y(0), y1 = y(v);
       s += '<rect x="' + x.toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(Math.abs(y1 - y0), 1.5).toFixed(1) + '" rx="1.5" fill="' + (v >= 0 ? 'url(#gp)' : '#FB2C36') + '"/>';
-      if ((r.y - 1981) % step === 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#4a5a86" font-size="12" font-weight="600">' + r.y + '</text>';
+      if ((r.y - 1981) % step === 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#9aa6cf" font-size="12" font-weight="600">' + r.y + '</text>';
     });
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s;
   }
@@ -418,19 +451,19 @@ $('alltb').innerHTML = rows.slice().reverse().map(r =>
 
 // example prompts
 const EMBASE = 'https://fonts.gstatic.com/s/e/notoemoji/latest/';
-const IC = [['1f52e','🔮'],['1f3a2','🎢'],['1f32a','🌪️'],['231b','⏳'],['1fa99','🪙'],['1f4b8','💸'],['2696','⚖️'],['1f4ca','📊'],['1f9e0','🧠'],['1f3af','🎯']];
+const IC = [['2696','⚖️'],['1f48e','💎'],['1f525','🔥'],['1f3a2','🎢'],['1f52e','🔮'],['231b','⏳'],['1fa99','🪙'],['1f3b2','🎲'],['1f32a','🌪️'],['1f680','🚀']];
 const emo = e => '<img class="em" src="'+EMBASE+e[0]+'/512.webp" alt="'+e[1]+'" loading="lazy" onerror="this.replaceWith(document.createTextNode(\''+e[1]+'\'))">';
 const EX = [
-  ['Portafoglio 60/40 a 20 anni', 'Scenari pessimo, medio e ottimo, con 500 € al mese', 'Simula il mio portafoglio 60/40 con 500 euro al mese: scenari pessimo, medio e ottimo a 3, 5, 10 e 20 anni.'],
-  ['Crollo all\'inizio o alla fine', 'Quale prelievo regge in entrambi i casi', 'Confronta un crollo all\'inizio e uno alla fine dei prelievi, e dimmi quale tasso di prelievo regge in entrambi i casi.'],
-  ['Il 2022, azioni e bond insieme', 'Quali asset hanno protetto di più', 'Nel 2022 azioni e obbligazioni sono scese insieme. Dimmi quali asset hanno protetto di più il portafoglio.'],
-  ['Quanto dura un drawdown', 'Calo massimo e anni per recuperare', 'Calcola il calo massimo e gli anni per recuperare su 100% azioni, 80/20 e un portafoglio difensivo.'],
-  ['PAC o ingresso unico', 'Sull\'S&P 500, su finestre da 12 a 36 mesi', 'Confronta ingresso unico, PAC e Value Averaging sull\'S&P 500 su finestre da 12 a 36 mesi.'],
-  ['Costi e tasse', 'Fondo con TER 0,2% contro 1,5% e imposta al 26%', 'Rifai la simulazione al netto dei costi: fondo con TER 0,2% contro 1,5%, con imposta del 26% sulle plusvalenze.'],
-  ['Cosa pesa di più', 'Rendimento, volatilità, versamento o durata', 'Fai variare un parametro alla volta (rendimento, volatilità, versamento, durata) e dimmi quale pesa di più.'],
-  ['Ribilanciamento', 'Annuale, trimestrale o a soglia del 5%', 'Confronta ribilanciamento annuale, trimestrale e a soglia del 5%: rendimento, rischio e numero di operazioni.'],
+  ['Quanto è affidabile il DCF', 'Il fair value nel tempo contro il prezzo', 'Per le azioni del Dow, confronta il fair value DCF di ogni trimestre con il rendimento dei 12 mesi successivi. Dimmi se il DCF è stato affidabile o se conviene un altro metodo.'],
+  ['Quale fair value funziona meglio', 'DCF, Peter Lynch, EVA, EV/Sales e la media', 'Su Apple, Microsoft e Coca-Cola confronta nel tempo DCF, Peter Lynch, EVA, EV/Sales e la media dei quattro. Quale ha seguito meglio il prezzo?'],
+  ['Più insider in acquisto', 'Cosa è successo al titolo nei mesi dopo', 'Trova i casi in cui almeno 3 insider hanno comprato nello stesso mese e dimmi come è andato il titolo nei 6 mesi successivi.'],
+  ['Speculatori ai massimi', 'Il COT sul petrolio e cosa è successo dopo', 'Quando i grandi speculatori sul petrolio WTI sono stati ai massimi o ai minimi del loro posizionamento, cosa ha fatto il prezzo nei mesi successivi?'],
   ['Test fuori campione', 'Stagionalità del petrolio, calibrata sul 1990-2010', 'Calibra la stagionalità del petrolio sul periodo 1990-2010 e verificala dal 2011 in poi.'],
-  ['Tre obiettivi insieme', 'A 3, 7 e 20 anni, con probabilità di successo', 'Modella tre obiettivi, a 3, 7 e 20 anni, e stima la probabilità di successo di ciascuno.']
+  ['Quanto dura un drawdown', 'Calo massimo dell\'S&P 500 e anni per recuperare', 'Calcola i cali massimi dell\'S&P 500 dal 1981 e quanti anni sono serviti per recuperare ogni volta.'],
+  ['PAC o ingresso unico', 'Sull\'S&P 500, su finestre da 12 a 36 mesi', 'Confronta ingresso unico, PAC e Value Averaging sull\'S&P 500 su finestre da 12 a 36 mesi.'],
+  ['Crollo all\'inizio o alla fine', 'Quale prelievo regge in entrambi i casi', 'Prendi i rendimenti annui dell\'S&P 500 e confrontali con lo stesso ordine invertito, con un prelievo annuo fisso. Dimmi quale prelievo regge in entrambi i casi.'],
+  ['Il 2022, azioni e bond insieme', 'Azioni, obbligazioni e oro a confronto', 'Nel 2022 azioni e obbligazioni sono scese insieme. Confronta SPY, TLT e GLD e dimmi cosa ha protetto di più.'],
+  ['Aziende tornate in utile', 'Quante sono ricadute in perdita', 'Prendi le aziende tornate in utile dopo una perdita e dimmi quante sono ricadute in perdita nei trimestri successivi.']
 ];
 $('ex').innerHTML = EX.map((e, i) => '<div class="card"><span class="ic">' + emo(IC[i]) + '</span><div class="tx"><div class="t">' + e[0] + '</div><div class="sb">' + e[1] + '</div></div><button class="copy" data-i="' + i + '">Copia</button></div>').join('');
 

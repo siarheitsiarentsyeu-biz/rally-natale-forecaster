@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rally di Natale: 45 anni di S&amp;P 500 controllati con Claude e il Forecaster Terminal</title>
-<meta name="description" content="Il rally di Natale sull'S&P 500 dal 1981 al 2025, calcolato sui prezzi giornalieri del Forecaster Terminal tramite MCP, con un esempio su 10.000 euro.">
+<title>Rally di Natale con Claude e il Forecaster Terminal: come collegare l'MCP</title>
+<meta name="description" content="Il rally di Natale sull'S&P 500 controllato su 45 anni con Claude e il Forecaster Terminal, e una guida a cosa è l'MCP del Forecaster, come funziona, come collegarlo e cosa puoi chiedere.">
 <style>
 :root{
   --bg:#04060d; --card:#0a0f1e; --card2:#0e1530; --line:#1a2342; --text:#e9edf8; --muted:#8f9abb;
-  --blue:#4A89FF; --deep:#2504FF; --cyan:#00D5FF; --neg:#ff6b7a; --pos:#4A89FF;
+  --blue:#4A89FF; --deep:#2504FF; --cyan:#00D5FF; --neg:#ff6b7a;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -21,20 +21,19 @@ header.top{padding:22px 0;border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .fcl{height:30px;width:auto;color:#fff;display:block}
 .src{color:var(--muted);font-size:13px}
-.hero{padding:56px 0 24px}
+.hero{padding:52px 0 18px}
 .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,213,255,.35);padding:4px 10px;border-radius:999px}
-h1{font-size:clamp(30px,5.2vw,52px);line-height:1.1;margin:18px 0 16px;letter-spacing:-.02em}
+h1{font-size:clamp(30px,5.2vw,50px);line-height:1.1;margin:18px 0 16px;letter-spacing:-.02em}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:#c6cde2;max-width:760px;margin:0}
-.asof{margin-top:14px;color:var(--muted);font-size:14px}
-section{padding:34px 0}
+.lead{font-size:18px;color:#c6cde2;max-width:760px;margin:0 0 18px}
+section{padding:30px 0}
 h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px;letter-spacing:-.01em}
 h3{font-size:17px;margin:0 0 6px}
 p{margin:0 0 12px;color:#c6cde2}
 .muted{color:var(--muted)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:20px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
 .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px}
-.card .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(90deg,#fff,#9fc0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .big{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(90deg,#fff,#9fc0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .card .big.neg{background:linear-gradient(90deg,#ffd0d5,var(--neg));-webkit-background-clip:text;background-clip:text}
 .card .lab{margin-top:6px;color:var(--muted);font-size:14px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
@@ -51,18 +50,35 @@ td.pos{color:#8fb6ff} td.neg{color:var(--neg)}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 summary{cursor:pointer;font-weight:600}
 details[open] summary{margin-bottom:12px}
-.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.hbar{margin:12px 0}
-.hbar .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;color:#c6cde2}
-.hbar .track{height:14px;background:#111a36;border-radius:999px;overflow:hidden}
-.hbar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--deep),var(--cyan))}
 ul.l{margin:0;padding-left:20px;color:#c6cde2}
-ul.l li{margin:7px 0}
-.cta{display:inline-block;margin-top:6px;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,var(--deep),var(--blue));color:#fff;text-decoration:none;font-weight:600}
-.cta:hover{filter:brightness(1.12)}
+ul.l li{margin:8px 0}
+ol.s{margin:8px 0 0;padding-left:20px;color:#c6cde2;font-size:15px}
+ol.s li{margin:6px 0}
 a{color:var(--blue)}
-footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media (max-width:560px){.hero{padding-top:36px}.card .big{font-size:28px}}
+.cta{display:inline-block;margin:6px 10px 0 0;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,var(--deep),var(--blue));color:#fff;text-decoration:none;font-weight:600}
+.cta.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.cta:hover{filter:brightness(1.15)}
+/* MCP section */
+.mcp{margin-top:18px;padding-top:34px;border-top:1px solid var(--line)}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0;counter-reset:st}
+.step{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 18px}
+.step::before{counter-increment:st;content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--deep),var(--cyan));font-weight:700;font-size:14px;margin-bottom:10px}
+.step p{margin:0;font-size:15px}
+.addr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#080c1a;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.addr code{font:600 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#bfe9ff;word-break:break-all}
+button.copy{margin-left:auto;background:#121b3a;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 13px system-ui;cursor:pointer}
+button.copy:hover{background:#1a2650}
+.clients{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.clients .card h3{display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,213,255,.35);border-radius:999px;padding:2px 8px}
+.ex{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin:18px 0}
+.ex .card{display:flex;flex-direction:column;gap:10px}
+.ex .cat{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.ex .q{font-size:16px;color:var(--text);flex:1}
+.ex button.copy{margin:0;align-self:flex-start}
+code.i{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c1330;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#bfe9ff}
+footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:560px){.hero{padding-top:34px}.card .big{font-size:27px}button.copy{margin-left:0}}
 </style>
 </head>
 <body>
@@ -78,123 +94,128 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
 
 <div class="hero">
   <span class="eyebrow">S&amp;P 500 · dal 1981 al 2025</span>
-  <h1>Rally di Natale: 45 anni di prezzi controllati con <em>Claude e il Forecaster Terminal</em></h1>
-  <p class="lead">Si dice che a fine dicembre la borsa sale quasi sempre. Ho collegato Claude al Forecaster Terminal tramite MCP e ho controllato i prezzi giornalieri dell'S&amp;P 500, anno per anno.</p>
-  <div class="asof">Ultima chiusura disponibile: 15 dicembre 2026.</div>
+  <h1>Rally di Natale: ho fatto il controllo con <em>Claude e il Forecaster Terminal</em></h1>
+  <p class="lead">Si dice che a fine dicembre la borsa sale quasi sempre. Ho collegato Claude al Forecaster Terminal tramite MCP e ho controllato 45 anni di prezzi giornalieri. In fondo trovi come funziona l'MCP e come collegarlo.</p>
+  <a class="cta" href="#mcp">Vai alla guida all'MCP</a>
 </div>
 
-<section id="cose">
-  <h2>Cos'è il rally di Natale</h2>
-  <p>Lo ha descritto Yale Hirsch nel 1972 sullo Stock Trader's Almanac e riguarda sette sedute: le ultime cinque di dicembre e le prime due di gennaio. Secondo la tradizione, se in quei giorni la borsa non sale, l'anno dopo va male.</p>
-  <p>Per ogni anno ho preso la chiusura del giorno prima dell'inizio della finestra e la chiusura del secondo giorno di gennaio, poi ho calcolato la variazione. Per renderla concreta l'ho applicata a 10.000 euro.</p>
-  <div class="note">È un esempio di fantasia. I prezzi sono quelli dell'S&amp;P 500 in dollari e il conto non considera cambio, costi e tasse.</div>
-</section>
-
-<section id="risultato">
-  <h2>Il risultato su 10.000 euro</h2>
+<!-- ============ RALLY DI NATALE, IN SINTESI ============ -->
+<section id="rally">
+  <h2>Il rally di Natale in sintesi</h2>
+  <p>Lo ha descritto Yale Hirsch nel 1972 e riguarda sette sedute: le ultime cinque di dicembre e le prime due di gennaio. Ho applicato la variazione di quei giorni a 10.000 euro, anno per anno.</p>
   <div class="grid" id="cards"></div>
-</section>
-
-<section id="anni">
-  <h2>Anno per anno, dal 1981 al 2025</h2>
-  <p>Guadagno o perdita su 10.000 euro nelle sette sedute di ogni anno.</p>
   <div class="box">
     <svg id="ch1" class="chart" viewBox="0 0 1000 340" role="img" aria-label="Guadagno o perdita su 10.000 euro nel rally di Natale, per ogni anno dal 1981 al 2025"></svg>
-    <div class="cap" id="cap1">Passa sopra una barra, o toccala, per vedere il dettaglio dell'anno.</div>
+    <div class="cap" id="cap1">Guadagno o perdita su 10.000 euro, anno per anno. Passa sopra una barra, o toccala, per il dettaglio.</div>
   </div>
+  <ul class="l" style="margin-top:16px">
+    <li><b>Si è indebolito.</b> Tra il 2010 e il 2019 il guadagno medio è stato di <span id="d2010"></span>, contro <span id="d2000"></span> del decennio precedente. Il 2023, il 2024 e il 2025 sono in perdita, di <span id="y2023"></span>, <span id="y2024"></span> e <span id="y2025"></span>.</li>
+    <li><b>L'anno dopo.</b> Dopo un rally mancato l'S&amp;P 500 è salito l'anno successivo nel <span id="p1"></span> dei casi, dopo un rally riuscito nell'<span id="p2"></span>. I rally mancati sono solo <span id="failn"></span>, quindi il campione è piccolo.</li>
+    <li><b>Oggi.</b> Chiusura del 15 dicembre 2026: 6.893 punti, -7,1% su un mese e -5,0% su una settimana. La finestra di quest'anno va dal 24 dicembre 2026 al 5 gennaio 2027.</li>
+  </ul>
+  <div class="note" style="margin-top:14px">L'esempio dei 10.000 euro è di fantasia: i prezzi sono dell'S&amp;P 500 in dollari e il conto non considera cambio, costi e tasse. Sono dati storici, non una previsione e non un consiglio di investimento.</div>
 </section>
 
-<section id="decenni">
-  <h2>Per decennio</h2>
-  <div class="two">
-    <div class="box">
-      <svg id="ch2" class="chart" viewBox="0 0 520 300" role="img" aria-label="Guadagno medio su 10.000 euro per decennio"></svg>
-      <div class="cap">Guadagno medio su 10.000 euro nelle sette sedute.</div>
-    </div>
-    <div>
-      <p>Dal 2010 l'effetto si è ridotto. Tra il 2010 e il 2019 il guadagno medio è stato di <b id="d2010"></b>, contro <b id="d2000"></b> del decennio precedente.</p>
-      <p>La media del 2000-2009 è alta per due anni soli: il 2000 (<span id="y2000"></span>) e il 2008 (<span id="y2008"></span>).</p>
-      <p>Il 2023, il 2024 e il 2025 sono tutti in perdita, anche se piccola: <span id="y2023"></span>, <span id="y2024"></span> e <span id="y2025"></span>. Nel 2024 le quattro sedute tra Natale e Capodanno hanno chiuso tutte in ribasso.</p>
-      <p class="muted" id="recent"></p>
-    </div>
-  </div>
-</section>
-
-<section id="percorso">
-  <h2>Giorno per giorno</h2>
-  <p>Andamento medio dei 10.000 euro, dalla chiusura base alla chiusura del secondo giorno di gennaio.</p>
-  <div class="box">
-    <svg id="ch3" class="chart" viewBox="0 0 1000 300" role="img" aria-label="Andamento medio giorno per giorno durante il rally di Natale"></svg>
-    <div class="cap" id="cap3"></div>
-  </div>
-</section>
-
-<section id="dopo">
-  <h2>Cosa succede l'anno dopo</h2>
-  <p>La seconda parte della tradizione dice che un rally mancato annuncia un anno debole. I numeri mostrano una differenza, ma i rally mancati sono solo <span id="failn"></span>, quindi il campione è piccolo.</p>
-  <div class="two">
-    <div class="box">
-      <h3>Anni in cui l'S&amp;P 500 è salito l'anno dopo</h3>
-      <div class="hbar"><div class="row"><span>Dopo un rally mancato</span><b id="hb1v"></b></div><div class="track"><div class="fill" id="hb1"></div></div></div>
-      <div class="hbar"><div class="row"><span>Dopo un rally riuscito</span><b id="hb2v"></b></div><div class="track"><div class="fill" id="hb2"></div></div></div>
-      <p class="muted" id="nextavg" style="margin-top:14px"></p>
-    </div>
-    <div class="box">
-      <div class="scroll" style="max-height:330px"><table>
-        <thead><tr><th>Rally mancato</th><th>Rally</th><th>Anno dopo</th></tr></thead>
-        <tbody id="nexttb"></tbody>
-      </table></div>
-      <p class="muted" style="margin:10px 0 0;font-size:13px">Anno dopo = dalla chiusura dell'ultimo giorno di dicembre a quella dell'anno successivo, solo prezzi.</p>
-    </div>
-  </div>
-  <p style="margin-top:14px">Dopo il 2007 è arrivato il 2008 con -38%. Dopo il 1984 e dopo il 1990 l'indice ha fatto +26%.</p>
-</section>
-
-<section id="oggi">
-  <h2>Dove siamo oggi</h2>
-  <div class="grid">
-    <div class="card"><div class="big">6.893</div><div class="lab">punti, chiusura del 15 dicembre 2026</div></div>
-    <div class="card"><div class="big neg">-7,1%</div><div class="lab">rispetto a un mese fa: 10.000 euro sarebbero circa 9.300</div></div>
-    <div class="card"><div class="big neg">-5,0%</div><div class="lab">rispetto a una settimana fa: 10.000 euro sarebbero circa 9.500</div></div>
-    <div class="card"><div class="big">+1,4%</div><div class="lab">rispetto a un anno fa</div></div>
-  </div>
-  <p>La finestra di quest'anno va dal 24 dicembre 2026 al 5 gennaio 2027, con chiusura base del 23 dicembre. Le date sono ricavate dal calendario ordinario della borsa americana.</p>
-</section>
-
-<section id="tabella">
+<section id="dettagli">
   <details>
-    <summary>Tutti i 45 anni, con date e prezzi</summary>
+    <summary>Tabella completa: tutti i 45 anni, con date e prezzi</summary>
     <div class="scroll"><table>
       <thead><tr><th>Anno</th><th>Chiusura base</th><th>Chiusura finale</th><th>Variazione</th><th>Su 10.000 €</th></tr></thead>
       <tbody id="alltb"></tbody>
     </table></div>
   </details>
+  <details style="margin-top:12px">
+    <summary>Metodo e limiti</summary>
+    <ul class="l">
+      <li><b>Strumento e fonte.</b> S&amp;P 500 (^GSPC), punti indice in dollari, prezzi senza dividendi, dal Forecaster Terminal fino alla chiusura del 15 dicembre 2026.</li>
+      <li><b>Quanti anni.</b> La serie parte da gennaio 1981, quindi le stagioni complete sono 45, da dicembre 1981 a dicembre 2025.</li>
+      <li><b>Definizione.</b> Chiusura del giorno prima delle ultime cinque sedute di dicembre, confrontata con la chiusura del secondo giorno di gennaio. I conti sono rifatti in codice sui prezzi. Con finestre a date fisse (24 dicembre-3 gennaio) il terminale dà il 56% di anni in rialzo: la definizione conta.</li>
+      <li><b>I 25 euro di una settimana normale</b> sono una stima, ricavata dal rendimento annuo composto dell'indice dal 1981 al 2025 (9,57%, solo prezzi).</li>
+      <li><b>Sono medie storiche</b>, senza intervallo di confidenza, e alcuni gruppi hanno pochi casi: 12 rally mancati, 5 anni nell'ultimo periodo.</li>
+    </ul>
+  </details>
 </section>
 
-<section id="metodo">
-  <h2>Metodo e limiti</h2>
-  <ul class="l">
-    <li><b>Strumento e fonte.</b> S&amp;P 500 (^GSPC), punti indice in dollari, prezzi senza dividendi. Prezzi giornalieri dal Forecaster Terminal, fino alla chiusura del 15 dicembre 2026.</li>
-    <li><b>Quanti anni.</b> La serie del terminale parte da gennaio 1981, quindi le stagioni complete sono 45, da dicembre 1981 a dicembre 2025. Prima non ci sono dati.</li>
-    <li><b>Definizione.</b> Chiusura del giorno prima delle ultime cinque sedute di dicembre, confrontata con la chiusura del secondo giorno di gennaio. Tutti i conti sono stati rifatti in codice sui prezzi.</li>
-    <li><b>I 25 euro di una settimana normale</b> sono una stima. Derivano dal rendimento annuo composto dell'indice tra il 1981 e il 2025 (9,57%, solo prezzi), non da una media misurata.</li>
-    <li><b>La definizione conta.</b> Con finestre a date fisse, dal 24 dicembre al 3 gennaio, il terminale mostra il 56% di anni in rialzo su 32 anni (1994-2025) e +0,7% di media su tutti gli anni.</li>
-    <li><b>Altre cifre in circolazione.</b> L'Almanac cita circa +1,3% di media dal 1950. Parte da un periodo più lungo del mio e per questo non coincide.</li>
-    <li><b>Sono medie storiche</b>, senza intervallo di confidenza, e alcuni gruppi hanno pochi casi: 12 rally mancati, 5 anni nell'ultimo periodo.</li>
-    <li><b>Dati storici, non una previsione.</b> Questa pagina non è un consiglio di investimento.</li>
-  </ul>
-</section>
+<!-- ============ MCP ============ -->
+<section id="mcp" class="mcp">
+  <span class="eyebrow">La guida</span>
+  <h2 style="margin-top:14px">L'MCP del Forecaster: come funziona e come collegarlo</h2>
 
-<section id="prova">
-  <h2>Prova il Forecaster con il tuo chatbot</h2>
-  <p>I dati di questa pagina vengono dal Forecaster Terminal. Sul sito trovi il server MCP e una prova gratuita di 7 giorni.</p>
-  <a class="cta" href="https://forecaster.biz/" target="_blank" rel="noopener">Vai a forecaster.biz</a>
+  <h3 style="margin-top:18px">Cos'è</h3>
+  <p>MCP sta per Model Context Protocol, uno standard aperto che permette a un'app di intelligenza artificiale di collegarsi a strumenti e dati esterni. Il server MCP del Forecaster collega il tuo chatbot ai dati del Forecaster Terminal: stagionalità, posizionamento COT, operazioni degli insider, fair value, screener e altro. Il chatbot non risponde a memoria: chiede i dati al terminale e ragiona su quelli.</p>
+
+  <h3 style="margin-top:22px">Come funziona</h3>
+  <div class="steps">
+    <div class="step"><p><b>Scrivi la richiesta</b> in italiano, come la diresti a una persona.</p></div>
+    <div class="step"><p><b>Claude sceglie gli strumenti</b> del Forecaster che servono e li chiama.</p></div>
+    <div class="step"><p><b>Il terminale restituisce i dati</b>: prezzi, statistiche, calendari, operazioni.</p></div>
+    <div class="step"><p><b>Claude fa i conti</b>, anche in codice, e risponde con i numeri.</p></div>
+  </div>
+  <div class="note">In questa pagina: per il rally di Natale Claude ha cercato l'S&amp;P 500 nel registro del terminale (<code class="i">resolve_symbol</code>), ha scaricato i prezzi giornalieri dal 1981 (<code class="i">get_historical_prices</code>), ha confrontato il risultato con le statistiche stagionali del terminale (<code class="i">get_seasonality_trade_stats</code>) e ha rifatto i conti in codice.</div>
+
+  <h3 style="margin-top:26px">Come collegarlo</h3>
+  <p>Serve un account Forecaster: ogni chatbot ti porta al login del Forecaster e poi ti chiede di autorizzare l'accesso. L'indirizzo del server è questo.</p>
+  <div class="addr"><code id="addr">https://mcp.forecaster.biz</code><button class="copy" data-copy="https://mcp.forecaster.biz">Copia indirizzo</button></div>
+
+  <div class="clients">
+    <div class="card">
+      <h3>Claude <span class="tag">il più rapido</span></h3>
+      <ol class="s">
+        <li>Apri <a href="https://claude.ai/directory/forecaster-terminal" target="_blank" rel="noopener">claude.ai/directory/forecaster-terminal</a> e premi <b>Add</b>.</li>
+        <li>Accedi a Forecaster e premi <b>Authorize</b>.</li>
+        <li>Apri una nuova chat: Forecaster compare tra i connettori.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>ChatGPT</h3>
+      <ol class="s">
+        <li>Apri <b>Plugins</b>, premi <b>Add</b>, poi <b>Add custom MCP server</b>.</li>
+        <li>Nome <b>Forecaster</b>, indirizzo del server qui sopra.</li>
+        <li>Spunta <b>I understand and want to continue</b> e premi <b>Create as a plugin</b>.</li>
+        <li>Accedi a Forecaster e premi <b>Authorize</b>.</li>
+        <li>In chat scrivi <b>@</b> e scegli Forecaster.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Grok</h3>
+      <ol class="s">
+        <li>Vai su <a href="https://grok.com/connectors" target="_blank" rel="noopener">grok.com/connectors</a> e premi <b>Add a custom connector</b>.</li>
+        <li>Nome <b>Forecaster</b>, indirizzo del server qui sopra.</li>
+        <li>Premi <b>Add MCP</b>, accedi e autorizza.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Gemini</h3>
+      <ol class="s">
+        <li>Clicca l'ingranaggio, poi <b>Developer Mode</b> e <b>Create new</b>.</li>
+        <li>Incolla l'indirizzo e premi <b>Next</b>.</li>
+        <li>Spunta la casella, premi <b>Connect</b> e poi <b>Agree and continue</b>.</li>
+        <li>Accedi, premi <b>Authorize</b> e consenti l'accesso, poi <b>Connect</b> per salvare.</li>
+        <li>Tieni attiva <b>Keep Activity</b>, poi in chat scrivi <b>@</b> e scegli Forecaster.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Altri strumenti</h3>
+      <p style="font-size:15px;margin:0">Per <b>Cursor</b> e <b>VS Code</b> sul sito c'è l'installazione con un clic. Nella guida sono elencati anche Claude Code, Codex e Perplexity.</p>
+      <p style="margin:10px 0 0"><a href="https://forecaster.biz/mcp/" target="_blank" rel="noopener">Guida completa su forecaster.biz/mcp</a></p>
+    </div>
+  </div>
+  <p style="margin-top:16px">C'è una prova gratuita di 7 giorni. L'MCP è un componente aggiuntivo, quindi controlla i piani su <a href="https://forecaster.biz/pricing/" target="_blank" rel="noopener">forecaster.biz/pricing</a>.</p>
+
+  <h3 style="margin-top:28px">Cosa puoi chiedere</h3>
+  <p>Alcune richieste da copiare e incollare nella chat. Cambia il titolo o il periodo come preferisci.</p>
+  <div class="ex" id="ex"></div>
+
+  <p style="margin-top:8px">
+    <a class="cta" href="https://forecaster.biz/mcp/" target="_blank" rel="noopener">Collega il tuo chatbot</a>
+    <a class="cta ghost" href="https://forecaster.biz/" target="_blank" rel="noopener">Vai a forecaster.biz</a>
+  </p>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap">Logo e marchio Forecaster appartengono ai rispettivi proprietari. Dati dal Forecaster Terminal, elaborati con Claude. Dati storici al 15 dicembre 2026.</div>
+  <div class="wrap">Logo e marchio Forecaster appartengono ai rispettivi proprietari. Dati dal Forecaster Terminal, elaborati con Claude. Dati storici al 15 dicembre 2026. Le richieste di esempio sono spunti, non raccomandazioni di investimento.</div>
 </footer>
 
 <script>
@@ -207,18 +228,18 @@ const dmy = s => s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4);
 const rows = D.rows, S = D.stats;
 const byYear = {}; rows.forEach(r => byYear[r.y] = r);
 const e10k = r => r.r * 100;
+const plain = v => nf.format(Math.abs(Math.round(v)));
 
-// 1. cards
+// cards
 const best = rows.reduce((a, b) => b.r > a.r ? b : a), worst = rows.reduce((a, b) => b.r < a.r ? b : a);
 $('cards').innerHTML = [
   [Math.round(S.up / S.n * 100) + '%', 'degli anni in guadagno (' + S.up + ' su ' + S.n + ')', ''],
-  [eur(S.mean * 100), 'guadagno medio in sette sedute (mediana ' + eur(S.median * 100) + ')', ''],
-  ['circa 25 €', 'guadagno medio in sette sedute qualsiasi dell\'anno (stima)', ''],
-  [eur(e10k(best)), 'anno migliore: ' + best.y, ''],
-  [eur(e10k(worst)), 'anno peggiore: ' + worst.y, 'neg']
-].map(c => '<div class="card"><div class="big ' + c[2] + '">' + c[0] + '</div><div class="lab">' + c[1] + '</div></div>').join('');
+  [eur(S.mean * 100), 'guadagno medio in sette sedute, contro circa 25 € in sette sedute qualsiasi (stima)', ''],
+  [eur(e10k(best)) + ' / ' + eur(e10k(worst)), 'anno migliore (' + best.y + ') e peggiore (' + worst.y + ')', ''],
+  ['3 anni di fila', 'in perdita: 2023, 2024 e 2025', 'neg']
+].map(c => '<div class="card"><div class="big ' + c[2] + '" style="' + (c[0].length > 12 ? 'font-size:24px' : '') + '">' + c[0] + '</div><div class="lab">' + c[1] + '</div></div>').join('');
 
-// 2. yearly bars
+// yearly bars
 (function () {
   const W = 1000, H = 340, m = { l: 62, r: 12, t: 16, b: 34 }, yMin = -500, yMax = 800;
   const y = v => m.t + (yMax - v) / (yMax - yMin) * (H - m.t - m.b);
@@ -235,79 +256,50 @@ $('cards').innerHTML = [
   });
   s += '<text x="' + m.l + '" y="11" fill="#8f9abb" font-size="12">euro su 10.000</text>';
   const svg = $('ch1'); svg.innerHTML = s;
-  const show = i => {
-    const r = rows[i];
-    $('cap1').innerHTML = '<b>' + r.y + '</b>: ' + eur(e10k(r)) + ' (' + pct(r.r) + ') · dal ' + dmy(r.bd) + ' al ' + dmy(r.ed);
-  };
+  const show = i => { const r = rows[i]; $('cap1').innerHTML = '<b>' + r.y + '</b>: ' + eur(e10k(r)) + ' (' + pct(r.r) + ') · dal ' + dmy(r.bd) + ' al ' + dmy(r.ed); };
   svg.addEventListener('pointerover', ev => { const t = ev.target; if (t.classList && t.classList.contains('b1')) show(+t.dataset.i); });
   svg.addEventListener('click', ev => { const t = ev.target; if (t.classList && t.classList.contains('b1')) show(+t.dataset.i); });
 })();
 
-// 3. decades
-(function () {
-  const W = 520, H = 300, m = { l: 14, r: 14, t: 30, b: 40 }, max = 200;
-  const bw = (W - m.l - m.r) / D.decades.length;
-  let s = '<defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A89FF"/><stop offset="1" stop-color="#2504FF"/></linearGradient></defs>';
-  s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b) + '" stroke="#3a4770"/>';
-  D.decades.forEach((d, i) => {
-    const v = d.mean * 100, h = v / max * (H - m.t - m.b), x = m.l + i * bw + bw * 0.16, w = bw * 0.68;
-    s += '<rect x="' + x.toFixed(1) + '" y="' + (H - m.b - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="url(#bg2)"/>';
-    s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - m.b - h - 8).toFixed(1) + '" text-anchor="middle" fill="#e9edf8" font-size="15" font-weight="700">' + eur(v) + '</text>';
-    s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" fill="#8f9abb" font-size="12">' + d.label + '</text>';
-  });
-  $('ch2').innerHTML = s;
-  $('d2010').textContent = nf.format(Math.round(D.decades[3].mean * 100)) + ' euro';
-  $('d2000').textContent = nf.format(Math.round(D.decades[2].mean * 100)) + ' euro';
-})();
-['2000', '2008', '2023', '2024', '2025'].forEach(y => {
-  const r = byYear[y], v = e10k(r);
-  $('y' + y).textContent = v < 0 ? nf.format(Math.abs(Math.round(v))) + ' €' : eur(v);
-});
-(function () {
-  const sub = a => { const v = rows.filter(r => r.y >= a); return { n: v.length, up: v.filter(r => r.r > 0).length, mean: v.reduce((t, r) => t + r.r, 0) / v.length }; };
-  const a = sub(2016), b = sub(2021);
-  $('recent').textContent = 'Ultimi 10 anni (2016-2025): ' + a.up + ' in guadagno su ' + a.n + ', media ' + eur(a.mean * 100) + '. Ultimi 5 anni: ' + b.up + ' su ' + b.n + ', media ' + eur(b.mean * 100) + '.';
-})();
+// text numbers
+$('d2010').textContent = plain(D.decades[3].mean * 100) + ' euro';
+$('d2000').textContent = plain(D.decades[2].mean * 100) + ' euro';
+['2023', '2024', '2025'].forEach(y => { $('y' + y).textContent = plain(e10k(byYear[y])) + ' euro'; });
+$('p1').textContent = Math.round(S.fail_up / S.fail_n * 100) + '%';
+$('p2').textContent = Math.round(S.good_up / S.good_n * 100) + '%';
+$('failn').textContent = S.fail_n;
 
-// 4. average path
-(function () {
-  const W = 1000, H = 300, m = { l: 62, r: 24, t: 24, b: 44 }, yMin = 0, yMax = 100;
-  const labs = ['Base', 'Dic 1', 'Dic 2', 'Dic 3', 'Dic 4', 'Dic 5', 'Gen 1', 'Gen 2'];
-  const vals = D.path.map(v => v * 100);
-  const x = i => m.l + i * (W - m.l - m.r) / 7, y = v => m.t + (yMax - v) / (yMax - yMin) * (H - m.t - m.b);
-  let s = '<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A89FF" stop-opacity=".45"/><stop offset="1" stop-color="#4A89FF" stop-opacity="0"/></linearGradient></defs>';
-  [0, 25, 50, 75, 100].forEach(t => {
-    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#3a4770' : '#18213d') + '"/>';
-    s += '<text x="' + (m.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="#8f9abb" font-size="12">' + t + '</text>';
-  });
-  const pts = vals.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
-  s += '<polygon points="' + x(0) + ',' + y(0) + ' ' + pts + ' ' + x(7) + ',' + y(0) + '" fill="url(#ar)"/>';
-  s += '<polyline points="' + pts + '" fill="none" stroke="#00D5FF" stroke-width="3" stroke-linejoin="round"/>';
-  vals.forEach((v, i) => {
-    s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="5" fill="#04060d" stroke="#00D5FF" stroke-width="2.5"/>';
-    if (i > 0) s += '<text x="' + x(i).toFixed(1) + '" y="' + (y(v) - 12).toFixed(1) + '" text-anchor="middle" fill="#e9edf8" font-size="13" font-weight="700">' + eur(v) + '</text>';
-    s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" fill="#8f9abb" font-size="12">' + labs[i] + '</text>';
-  });
-  s += '<text x="' + m.l + '" y="12" fill="#8f9abb" font-size="12">euro su 10.000</text>';
-  $('ch3').innerHTML = s;
-  $('cap3').innerHTML = 'Le ultime cinque sedute di dicembre portano in media <b>' + eur(vals[5]) + '</b>, le prime due di gennaio altri <b>' + eur(vals[7] - vals[5]) + '</b>. Dic 1 è la prima delle ultime cinque sedute dell\'anno.';
-})();
-
-// 5. next year
-(function () {
-  $('failn').textContent = S.fail_n;
-  const p1 = Math.round(S.fail_up / S.fail_n * 100), p2 = Math.round(S.good_up / S.good_n * 100);
-  $('hb1').style.width = p1 + '%'; $('hb2').style.width = p2 + '%';
-  $('hb1v').textContent = p1 + '% (' + S.fail_up + ' su ' + S.fail_n + ')';
-  $('hb2v').textContent = p2 + '% (' + S.good_up + ' su ' + S.good_n + ')';
-  $('nextavg').textContent = 'Variazione media dell\'anno dopo: ' + pct(S.fail_mean, 1) + ' dopo un rally mancato, ' + pct(S.good_mean, 1) + ' dopo un rally riuscito. Mediana: ' + pct(S.fail_med, 1) + ' e ' + pct(S.good_med, 1) + '.';
-  $('nexttb').innerHTML = D.next.map(t => '<tr><td>' + t.y + '</td><td class="neg">' + pct(t.r) + '</td><td class="' + (t.n === null ? '' : t.n >= 0 ? 'pos' : 'neg') + '">' + (t.n === null ? 'in corso' : pct(t.n, 1)) + '</td></tr>').join('');
-})();
-
-// 6. full table
+// full table
 $('alltb').innerHTML = rows.slice().reverse().map(r =>
   '<tr><td>' + r.y + '</td><td>' + dmy(r.bd) + ' · ' + r.b.toFixed(2).replace('.', ',') + '</td><td>' + dmy(r.ed) + ' · ' + r.e.toFixed(2).replace('.', ',') +
   '</td><td class="' + (r.r >= 0 ? 'pos' : 'neg') + '">' + pct(r.r) + '</td><td class="' + (r.r >= 0 ? 'pos' : 'neg') + '">' + eur(e10k(r)) + '</td></tr>').join('');
+
+// example prompts
+const EX = [
+  ['Analisi di un titolo', 'Fammi un\'analisi completa di Apple: fair value, punteggi, operazioni degli insider, stagionalità e giudizi degli analisti.'],
+  ['Valutazione', 'Tesla è troppo cara rispetto ai suoi fair value?'],
+  ['Insider', 'Quali aziende hanno avuto almeno 3 insider in acquisto negli ultimi 30 giorni?'],
+  ['Analisi tecnica', 'Nvidia è in ipervenduto? Controlla divergenze e forza relativa.'],
+  ['Posizionamento COT', 'Come sono posizionati i grandi speculatori sul petrolio WTI?'],
+  ['Stagionalità', 'Il rally di Natale funziona sull\'S&P 500? Controllalo dal 1981 e fai l\'esempio su 10.000 euro.'],
+  ['Politici americani', 'Quali titoli hanno comprato di recente i politici americani, e li hanno comprati anche gli insider?'],
+  ['Screener', 'Trovami azioni con utili in crescita, poco debito e prezzo vicino ai minimi dell\'ultimo anno.'],
+  ['Backtest', 'Fai un backtest su nove azioni del Dow in base a crescita di utili e ricavi.'],
+  ['Macro', 'Come ha reagito l\'S&P 500 dopo gli ultimi dati sull\'inflazione?'],
+  ['Watchlist e calendario', 'Salva questi titoli in una watchlist e metti nel mio calendario i loro utili dei prossimi giorni.']
+];
+$('ex').innerHTML = EX.map((e, i) => '<div class="card"><div class="cat">' + e[0] + '</div><div class="q">' + e[1] + '</div><button class="copy" data-i="' + i + '">Copia richiesta</button></div>').join('');
+
+// copy buttons
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button.copy'); if (!b) return;
+  const txt = b.dataset.copy || EX[+b.dataset.i][1];
+  try { await navigator.clipboard.writeText(txt); } catch (e) {
+    const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (_) {} t.remove();
+  }
+  const old = b.textContent; b.textContent = 'Copiato'; setTimeout(() => b.textContent = old, 1400);
+});
 </script>
 </body>
 </html>

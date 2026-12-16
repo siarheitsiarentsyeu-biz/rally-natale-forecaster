@@ -432,7 +432,7 @@ const EX = [
   ['Test fuori campione', 'Stagionalità del petrolio, calibrata sul 1990-2010', 'Calibra la stagionalità del petrolio sul periodo 1990-2010 e verificala dal 2011 in poi.'],
   ['Tre obiettivi insieme', 'A 3, 7 e 20 anni, con probabilità di successo', 'Modella tre obiettivi, a 3, 7 e 20 anni, e stima la probabilità di successo di ciascuno.']
 ];
-$('ex').innerHTML = EX.map((e, i) => '<div class="card"><span class="ic">' + IC[i] + '</span><div class="tx"><div class="t">' + e[0] + '</div><div class="sb">' + e[1] + '</div></div><button class="copy" data-i="' + i + '">Copia</button></div>').join('');
+$('ex').innerHTML = EX.map((e, i) => '<div class="card"><span class="ic">' + emo(IC[i]) + '</span><div class="tx"><div class="t">' + e[0] + '</div><div class="sb">' + e[1] + '</div></div><button class="copy" data-i="' + i + '">Copia</button></div>').join('');
 
 // tiles
 document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => {

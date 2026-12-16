@@ -6,163 +6,106 @@
 <title>Rally di Natale con Claude e il Forecaster Terminal: come collegare l'MCP</title>
 <meta name="description" content="Il rally di Natale sull'S&P 500 controllato su 45 anni con Claude e il Forecaster Terminal, e una guida a cosa è l'MCP del Forecaster, come funziona, come collegarlo e cosa puoi chiedere.">
 <style>
-:root{
-  --bg:#ffffff; --card:#ffffff; --card2:#f1f6ff; --line:#d6e1f7; --text:#0b1b4d; --muted:#5b6b94;
-  --blue:#4A89FF; --deep:#2504FF; --cyan:#00D5FF; --neg:#e0354b; --cy:#0086b3;
-}
+:root{--ink:#0b0b0f;--ink2:#15161f;--line:#e4e8f2;--gray:#f4f6fb;--text:#0b0b0f;--muted:#5d6580;--blue:#2f6bff;--deep:#2504FF;--cyan:#00D5FF;--neg:#e0354b;--cy:#0086b3}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 85% -8%,rgba(74,137,255,.20),transparent 60%),radial-gradient(700px 420px at 0 10%,rgba(0,213,255,.13),transparent 60%),linear-gradient(180deg,#f4f8ff,#ffffff 40%)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header.top{padding:22px 0;border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.fcl{height:30px;width:auto;color:#0b1b4d;display:block}
-.src{color:var(--muted);font-size:13px}
-.hero{padding:52px 0 18px}
-.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,213,255,.35);padding:4px 10px;border-radius:999px}
-h1{font-size:clamp(30px,5.2vw,50px);line-height:1.1;margin:18px 0 16px;letter-spacing:-.02em}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:#33426e;max-width:760px;margin:0 0 18px}
-section{padding:30px 0}
-h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px;letter-spacing:-.01em}
-h3{font-size:17px;margin:0 0 6px}
-p{margin:0 0 12px;color:#33426e}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.fcl{height:30px;width:auto;color:var(--ink);display:block}
+nav.nv{display:flex;gap:4px;align-items:center}
+nav.nv a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px}
+nav.nv a:hover{background:var(--gray)}
+nav.nv a.hl{background:var(--ink);color:#fff}
+nav.nv a.hl:hover{background:#262838}
+.hero{padding:70px 0 30px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--ink);background:var(--gray);padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(40px,8.2vw,88px);line-height:1;margin:22px 0 22px;letter-spacing:-.045em;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#2504FF,#00B4E6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:680px;margin:0 0 26px}
+section{padding:56px 0}
+h2{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:0 0 16px;letter-spacing:-.04em;font-weight:800}
+h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 12px;color:var(--muted)}
 .muted{color:var(--muted)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px}
-.card .big{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(90deg,#0b1b4d,#2f6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card .big.neg{background:linear-gradient(90deg,#e0354b,#ff7a89);-webkit-background-clip:text;background-clip:text}
-.card .lab{margin-top:6px;color:var(--muted);font-size:14px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:26px 0}
+.card{position:relative;border-radius:28px;padding:24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px)}
+#cards .card{background:linear-gradient(160deg,#20233a,#0b0b0f);color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+#cards .card:nth-child(1){background:linear-gradient(150deg,#2504FF,#2f6bff 60%,#00B4E6)}
+#cards .card:nth-child(3){background:linear-gradient(160deg,#15161f,#000)}
+#cards .card:nth-child(4){background:linear-gradient(160deg,#2a1218,#0b0b0f)}
+.card .big{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#fff;background:none;-webkit-text-fill-color:#fff}
+.card .big.neg{-webkit-text-fill-color:#ff7a89;color:#ff7a89}
+.card .lab{margin-top:14px;color:#c4cae6;font-size:15px}
+.box{background:var(--gray);border-radius:32px;padding:26px}
 .chart{width:100%;height:auto;display:block}
-.cap{min-height:26px;margin-top:10px;color:var(--muted);font-size:14px}
-.cap b{color:var(--text)}
-.note{border-left:3px solid var(--deep);padding:10px 14px;background:rgba(37,4,255,.08);border-radius:0 10px 10px 0;color:#33426e;font-size:15px}
+.cap{min-height:26px;margin-top:10px;color:var(--muted);font-size:15px}
+.cap b{color:var(--ink)}
+.note{background:var(--gray);border-radius:20px;padding:16px 20px;color:var(--muted);font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;position:sticky;top:0;background:var(--card)}
-td.pos{color:#2f6bff} td.neg{color:var(--neg)}
-.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-summary{cursor:pointer;font-weight:600}
+th{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;position:sticky;top:0;background:var(--gray)}
+td.pos{color:#2f6bff;font-weight:600} td.neg{color:var(--neg);font-weight:600}
+.scroll{max-height:460px;overflow:auto;border-radius:16px;background:#fff}
+details{background:var(--gray);border-radius:22px;padding:18px 22px}
+summary{cursor:pointer;font-weight:700}
 details[open] summary{margin-bottom:12px}
-ul.l{margin:0;padding-left:20px;color:#33426e}
-ul.l li{margin:8px 0}
-ol.s{margin:8px 0 0;padding-left:20px;color:#33426e;font-size:15px}
-ol.s li{margin:6px 0}
-a{color:var(--blue)}
-.cta{display:inline-block;margin:6px 10px 0 0;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,var(--deep),var(--blue));color:#fff;text-decoration:none;font-weight:600}
-.cta.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-.cta:hover{filter:brightness(1.15)}
-/* MCP section */
-.mcp{margin-top:18px;padding-top:34px;border-top:1px solid var(--line)}
-.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0;counter-reset:st}
-.step{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 18px}
-.step::before{counter-increment:st;content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--deep),var(--cyan));font-weight:700;font-size:14px;margin-bottom:10px}
-.step p{margin:0;font-size:15px}
-.addr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#080c1a;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
-.addr code{font:600 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#bfe9ff;word-break:break-all}
-button.copy{margin-left:auto;background:#121b3a;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 13px system-ui;cursor:pointer}
-button.copy:hover{background:#1a2650}
-.clients{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.clients .card h3{display:flex;align-items:center;gap:8px}
-.tag{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,213,255,.35);border-radius:999px;padding:2px 8px}
-.ex{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin:18px 0}
-.ex .card{display:flex;flex-direction:column;gap:10px}
-.ex .cat{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
-.ex .q{font-size:16px;color:var(--text);flex:1}
-.ex button.copy{margin:0;align-self:flex-start}
-code.i{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c1330;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#bfe9ff}
-footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:20px}
-@media (max-width:560px){.hero{padding-top:34px}.card .big{font-size:27px}button.copy{margin-left:0}}
-
-/* ---- restyle ---- */
-header.top{position:sticky;top:0;z-index:20;background:rgba(4,6,13,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-nav.nv{display:flex;gap:6px;flex-wrap:wrap}
-nav.nv a{color:#33426e;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid transparent}
-nav.nv a:hover{border-color:var(--line);background:#0e1530}
-nav.nv a.hl{background:linear-gradient(90deg,var(--deep),var(--blue));color:#fff}
-.hero{padding:64px 0 26px;position:relative}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.05}
-.lead{font-size:19px}
-h2{position:relative;padding-bottom:12px;font-size:clamp(26px,3.6vw,36px)}
-h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
-section{padding:42px 0}
-.card{position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--deep),var(--cyan));opacity:.9}
-.card:hover{transform:translateY(-3px);border-color:#2f4aa8;box-shadow:0 10px 30px rgba(37,4,255,.22)}
-.card .big{font-size:40px}
-.card .lab{font-size:15px;color:#4a5a86}
-.box{box-shadow:0 0 0 1px rgba(74,137,255,.08),0 20px 50px rgba(0,0,0,.35)}
-ul.l b{color:#fff;background:linear-gradient(transparent 62%,rgba(74,137,255,.35) 62%)}
-.note{border-left-width:4px;border-left-color:var(--cyan);background:rgba(0,213,255,.07)}
-#mcp.mcp{margin:30px -20px 0;padding:46px 20px 40px;border-top:0;border-radius:28px;background:
-  radial-gradient(700px 300px at 85% 0,rgba(37,4,255,.30),transparent 65%),
-  radial-gradient(600px 300px at 0 100%,rgba(0,213,255,.12),transparent 65%),#070b19;
-  border:1px solid #1d2a5a;box-shadow:0 0 80px rgba(37,4,255,.15)}
-#mcp h3{font-size:20px;display:flex;align-items:center;gap:10px}
-#mcp h3::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 0 12px var(--cyan)}
-.steps{position:relative}
-.step{background:#0b1230}
-.step::before{width:34px;height:34px;font-size:16px;box-shadow:0 0 18px rgba(0,213,255,.35)}
-.addr{border-color:#2a4bb5;background:#050918;box-shadow:0 0 24px rgba(74,137,255,.18)}
-.addr code{font-size:19px}
-.clients .card h3::before{display:none}
-.clients .card:first-child{border-color:#2f6bff;box-shadow:0 0 30px rgba(74,137,255,.22)}
-button.copy{transition:background .15s}
-.ex .card{padding:20px}
-.ex .cat{display:flex;align-items:center;gap:8px;font-weight:700}
-.ex .cat .ic{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(135deg,rgba(37,4,255,.5),rgba(0,213,255,.3));font-size:16px}
-.ex .q{font-size:17px;line-height:1.5;color:#fff}
-.ex .q::before{content:"\201C";color:var(--cyan);font-size:26px;line-height:0;vertical-align:-6px;margin-right:4px}
-.cta{padding:14px 26px;font-size:17px;box-shadow:0 8px 28px rgba(37,4,255,.45)}
-@media (max-width:560px){#mcp.mcp{margin:30px -12px 0;border-radius:20px}.card .big{font-size:32px}nav.nv a:not(.hl){display:none}}
-
-/* ---- tema chiaro ---- */
-header.top{background:rgba(255,255,255,.85)}
-nav.nv a{color:#33426e}
-nav.nv a:hover{background:#eaf1ff}
-nav.nv a.hl{color:#fff}
-.eyebrow{color:var(--cy);border-color:rgba(0,134,179,.4);background:#f0faff}
-h1 em{background:linear-gradient(90deg,#2504FF,#00B4E6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{box-shadow:0 2px 12px rgba(37,60,160,.07)}
-.card:hover{border-color:#8fb0ff;box-shadow:0 12px 30px rgba(47,107,255,.18)}
-.box{box-shadow:0 10px 40px rgba(37,60,160,.10)}
-ul.l b{color:var(--text);background:linear-gradient(transparent 60%,rgba(0,213,255,.35) 60%)}
-.note{background:#eef6ff;border-left-color:#2f6bff;color:#33426e}
-th{background:#f1f6ff}
-details{background:#fff;box-shadow:0 2px 10px rgba(37,60,160,.06)}
+ul.l{margin:0;padding-left:20px;color:var(--muted)}
+ul.l li{margin:10px 0}
+ul.l b{color:var(--ink);background:linear-gradient(transparent 62%,rgba(0,213,255,.4) 62%)}
+ol.s{margin:10px 0 0;padding-left:20px;font-size:15.5px}
+ol.s li{margin:7px 0}
 a{color:#1f4fd6}
-.cta{color:#fff;box-shadow:0 8px 24px rgba(37,4,255,.28)}
-.cta.ghost{background:#fff;color:var(--text);border:1px solid #b9ccf5;box-shadow:none}
-#mcp.mcp{background:radial-gradient(700px 320px at 90% 0,rgba(74,137,255,.25),transparent 65%),radial-gradient(600px 300px at 0 100%,rgba(0,213,255,.18),transparent 65%),linear-gradient(180deg,#eaf2ff,#f7faff);border:1px solid #c5d6f7;box-shadow:0 20px 60px rgba(37,60,160,.12)}
-#mcp h3::before{box-shadow:0 0 10px rgba(0,213,255,.7)}
-.step{background:#fff}
-.step::before{color:#fff}
-.addr{background:#fff;border-color:#8fb0ff;box-shadow:0 6px 24px rgba(47,107,255,.15)}
-.addr code{color:#1f3fbf}
-code.i{background:#eaf1ff;border-color:#c9d8f7;color:#1f3fbf}
-button.copy{background:#eaf1ff;color:#1f3fbf;border-color:#c5d6f7}
-button.copy:hover{background:#dbe8ff}
-.clients .card:first-child{border-color:#2f6bff;box-shadow:0 8px 30px rgba(47,107,255,.2)}
-.tag{color:var(--cy);border-color:rgba(0,134,179,.4)}
-.ex .cat{color:var(--cy)}
-.ex .q{color:var(--text)}
-.ex .q::before{color:#2f6bff}
-.ex .card{min-width:0}
-.ex{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
-.ex .ic{background:linear-gradient(135deg,#dbe6ff,#d2f6ff)!important}
-.limit{margin:34px 0 8px;padding:34px 28px;border-radius:24px;background:linear-gradient(135deg,#2504FF 0%,#2f6bff 55%,#00B4E6 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(37,4,255,.30)}
-.limit::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
-.limit h3{display:block!important;font-size:clamp(26px,4vw,38px);margin:0 0 12px;color:#fff;letter-spacing:-.02em}
+.cta{display:inline-block;margin:6px 10px 0 0;padding:16px 30px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.cta:hover{background:#262838}
+.cta.ghost{background:var(--gray);color:var(--ink)}
+.cta.ghost:hover{background:#e6ebf7}
+/* MCP */
+#mcp.mcp{margin:40px -22px 0;padding:64px 22px 48px;border-radius:44px;background:linear-gradient(180deg,#eaf1ff 0%,#f6f8fd 100%)}
+#mcp h3{font-size:24px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:10px;color:var(--ink)}
+#mcp h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:20px 0;counter-reset:st}
+.step{background:linear-gradient(160deg,#20233a,#0b0b0f);border-radius:28px;padding:22px}
+.step::before{counter-increment:st;content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2504FF,#00B4E6);color:#fff;font-weight:800;margin-bottom:14px}
+.step p{margin:0;font-size:16px;color:#c4cae6}
+.step p b{color:#fff}
+.addr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ink);border-radius:22px;padding:16px 20px;margin:16px 0}
+.addr code{font:700 19px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#7fe6ff;word-break:break-all}
+button.copy{margin-left:auto;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:9px 16px;font:700 13px system-ui;cursor:pointer}
+button.copy:hover{background:#dbe6ff}
+.clients{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.clients .card{background:#fff;border:1px solid var(--line)}
+.clients .card:hover{box-shadow:0 14px 34px rgba(11,11,15,.10)}
+.clients .card:first-child{background:linear-gradient(150deg,#15161f,#0b0b0f);color:#fff;border-color:#0b0b0f}
+.clients .card:first-child h3{color:#fff}
+.clients .card:first-child ol.s,.clients .card:first-child li{color:#d5daf0}
+.clients .card:first-child b{color:#fff}
+.clients .card:first-child a{color:#7fe6ff}
+.clients h3{display:flex;align-items:center;gap:8px}
+.clients h3::before{display:none!important}
+.tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#001a24;background:var(--cyan);border-radius:999px;padding:3px 9px}
+.ex{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin:20px 0}
+.ex .card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;padding:22px}
+.ex .card:hover{box-shadow:0 14px 34px rgba(11,11,15,.10)}
+.ex .cat{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.ex .cat .ic{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:12px;background:var(--ink);font-size:16px}
+.ex .q{font-size:18px;line-height:1.4;font-weight:600;color:var(--ink);flex:1;letter-spacing:-.01em}
+.ex button.copy{margin:0;align-self:flex-start;background:var(--ink);color:#fff}
+.ex button.copy:hover{background:#262838}
+.limit{margin:36px 0 8px;padding:44px 34px;border-radius:40px;background:radial-gradient(600px 300px at 95% 0,rgba(47,107,255,.65),transparent 65%),radial-gradient(500px 300px at 0 100%,rgba(0,213,255,.25),transparent 65%),linear-gradient(160deg,#1a1c2e,#000);color:#fff;position:relative;overflow:hidden}
+.limit h3{display:block!important;font-size:clamp(32px,6vw,60px);line-height:1;margin:0 0 16px;color:#fff;letter-spacing:-.045em;font-weight:800}
 .limit h3::before{display:none!important}
-.limit p{color:#eaf2ff;font-size:17px;max-width:760px;position:relative;z-index:1}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px;position:relative;z-index:1}
-.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;color:#fff}
-.limit .cta{background:#fff;color:#1f3fbf;box-shadow:0 8px 24px rgba(0,0,0,.2);margin-top:14px}
-footer{color:var(--muted)}
+.limit p{color:#d5daf0;font-size:18px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+.chips span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;color:#fff}
+.limit .cta{background:#fff;color:var(--ink)}
+footer{padding:36px 0 56px;color:var(--muted);font-size:13px;margin-top:20px}
+#mcp .clients .card:first-child h3{color:#fff}
+@media (max-width:700px){.ex{grid-template-columns:1fr}}
+@media (max-width:560px){.hero{padding-top:40px}.card .big{font-size:36px}button.copy{margin-left:0}#mcp.mcp{margin:40px -12px 0;border-radius:30px;padding:44px 16px 36px}.limit{padding:30px 22px;border-radius:30px}nav.nv a:not(.hl){display:none}}
 </style>
 </head>
 <body>
@@ -235,7 +178,7 @@ footer{color:var(--muted)}
     <div class="step"><p><b>Il terminale restituisce i dati</b>: prezzi, statistiche, calendari, operazioni.</p></div>
     <div class="step"><p><b>Claude fa i conti</b>, anche in codice, e risponde con i numeri.</p></div>
   </div>
-  <div class="note">In questa pagina: per il rally di Natale Claude ha cercato l'S&amp;P 500 nel registro del terminale (<code class="i">resolve_symbol</code>), ha scaricato i prezzi giornalieri dal 1981 (<code class="i">get_historical_prices</code>), ha confrontato il risultato con le statistiche stagionali del terminale (<code class="i">get_seasonality_trade_stats</code>) e ha rifatto i conti in codice.</div>
+  <div class="note">In questa pagina: per il rally di Natale Claude ha cercato l'S&amp;P 500 nel terminale, ha scaricato i prezzi giornalieri dal 1981, li ha confrontati con le statistiche stagionali del Forecaster e ha rifatto i conti in codice per controllare i risultati.</div>
 
   <h3 style="margin-top:26px">Come collegarlo</h3>
   <p>Serve un account Forecaster: ogni chatbot ti porta al login del Forecaster e poi ti chiede di autorizzare l'accesso. L'indirizzo del server è questo.</p>
@@ -287,7 +230,7 @@ footer{color:var(--muted)}
   <p style="margin-top:16px">C'è una prova gratuita di 7 giorni. L'MCP è un componente aggiuntivo, quindi controlla i piani su <a href="https://forecaster.biz/pricing/" target="_blank" rel="noopener">forecaster.biz/pricing</a>.</p>
 
   <h3 id="esempi" style="margin-top:34px">Cosa puoi chiedere</h3>
-  <p>Dieci richieste complesse da copiare e incollare nella chat. Cambia importi, strumenti e periodi come preferisci.</p>
+  <p>Dieci richieste da copiare e incollare nella chat. Cambia importi, strumenti e periodi come preferisci.</p>
   <div class="ex" id="ex"></div>
 
   <div class="limit">
@@ -337,7 +280,7 @@ $('cards').innerHTML = [
   const n = rows.length, slot = (W - m.l - m.r) / n, bw = slot * 0.72;
   let s = '<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00D5FF"/><stop offset="1" stop-color="#2504FF"/></linearGradient></defs>';
   [-400, 0, 400, 800].forEach(t => {
-    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#9fb0d8' : '#e3ebfa') + '"/>';
+    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#9fb0d8' : '#dde4f3') + '"/>';
     s += '<text x="' + (m.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="#6b7aa3" font-size="12">' + nf.format(t) + '</text>';
   });
   rows.forEach((r, i) => {
@@ -368,16 +311,16 @@ $('alltb').innerHTML = rows.slice().reverse().map(r =>
 // example prompts
 const IC = ['📈','🔀','🌪️','⏳','⚖️','🧾','🎛️','🔁','🧪','🎯'];
 const EX = [
-  ['Proiezioni a forchetta', 'Prendi un portafoglio 60% azionario globale e 40% obbligazionario, con un versamento mensile di 500 euro. Usando la storia dei prezzi, simula gli scenari P10, P50 e P90 a 3, 5, 10 e 20 anni, con ribilanciamento annuale. Mostrami anche quanto differiscono il rendimento geometrico e quello aritmetico.'],
-  ['Rischio sequenza dei rendimenti', 'Prendi la stessa serie di rendimenti annui dell\'S&P 500 e confrontala con la stessa serie in ordine invertito, con un prelievo annuo fisso e poi uno in percentuale. Dimmi a quale tasso di prelievo il portafoglio regge in entrambi gli ordini senza esaurirsi troppo presto.'],
-  ['Stress test sui regimi macro', 'Confronta un 60/40, un multi-asset, oro più materie prime e obbligazioni a breve nei periodi in cui azioni e obbligazioni sono scese insieme, come il 2022. Aggiungi gli indicatori macro di inflazione e tassi di quegli anni e dimmi quali asset hanno fatto da ammortizzatore.'],
-  ['Drawdown e tempo sott\'acqua', 'Calcola massimo drawdown, durata media dei drawdown e tempo di recupero per tre allocazioni: 100% azionario globale, 80/20 e un portafoglio con quota difensiva. Poi dimmi quanti anni sott\'acqua ci sono stati nel caso peggiore per ciascuna.'],
-  ['PAC, Lump Sum e Value Averaging', 'Confronta ingresso unico, PAC a rata fissa e Value Averaging su finestre mobili di 12, 24 e 36 mesi sull\'S&P 500, dal 1981. Quanto costa in media aspettare in liquidità, e in quante finestre il PAC ha battuto l\'ingresso unico?'],
-  ['Costi, tasse e slippage', 'Fai la stessa simulazione prima al lordo e poi al netto: TER dello 0,2% contro 1,5%, imposta del 26% sulle plusvalenze, ribilanciamento mensile contro bande del 5%. Dimmi di quanto cambia il capitale finale a 20 anni.'],
-  ['Sensibilità ai parametri', 'Su una simulazione a 20 anni con versamento mensile, fai variare un parametro alla volta: rendimento atteso più o meno 2%, volatilità più o meno 4%, versamento più o meno 15%, orizzonte più o meno 3 anni. Costruisci la classifica tornado e dimmi cosa conta di più.'],
-  ['Regole di ribilanciamento', 'Confronta nessun ribilanciamento, ribilanciamento trimestrale, semestrale e annuale e ribilanciamento a soglia del 5%, su un portafoglio azioni, obbligazioni e oro. Mettimi in tabella rendimento, volatilità, drawdown e numero di operazioni.'],
-  ['Walk-forward e anti-overfitting', 'Prendi la stagionalità del petrolio, calibrala sul periodo 1990-2010 e validala fuori campione dal 2011 a oggi con il walk-forward del terminale. Poi ripeti con una finestra di calibrazione più corta e dimmi quanto peggiora il risultato.'],
-  ['Obiettivi multipli', 'Modella tre obiettivi insieme: 20.000 euro tra 3 anni, 60.000 euro tra 7 anni e un capitale per la pensione tra 20 anni. Per ogni obiettivo stima la probabilità di successo con un\'allocazione dedicata e dimmi dove conviene separare il rischio.']
+  ['Proiezioni a forchetta', 'Simula il mio portafoglio 60/40 con 500 euro al mese: scenari pessimo, medio e ottimo a 3, 5, 10 e 20 anni.'],
+  ['Rischio sequenza', 'Confronta un crollo all\'inizio e uno alla fine dei prelievi, e dimmi quale tasso di prelievo regge in entrambi i casi.'],
+  ['Stress test macro', 'Nel 2022 azioni e obbligazioni sono scese insieme. Dimmi quali asset hanno protetto di più il portafoglio.'],
+  ['Drawdown', 'Calcola il calo massimo e gli anni per recuperare su 100% azioni, 80/20 e un portafoglio difensivo.'],
+  ['PAC o ingresso unico', 'Confronta ingresso unico, PAC e Value Averaging sull\'S&P 500 su finestre da 12 a 36 mesi.'],
+  ['Costi e tasse', 'Rifai la simulazione al netto dei costi: fondo con TER 0,2% contro 1,5%, con imposta del 26% sulle plusvalenze.'],
+  ['Sensibilità', 'Fai variare un parametro alla volta (rendimento, volatilità, versamento, durata) e dimmi quale pesa di più.'],
+  ['Ribilanciamento', 'Confronta ribilanciamento annuale, trimestrale e a soglia del 5%: rendimento, rischio e numero di operazioni.'],
+  ['Anti-overfitting', 'Calibra la stagionalità del petrolio sul periodo 1990-2010 e verificala dal 2011 in poi.'],
+  ['Obiettivi multipli', 'Modella tre obiettivi, a 3, 7 e 20 anni, e stima la probabilità di successo di ciascuno.']
 ];
 $('ex').innerHTML = EX.map((e, i) => '<div class="card"><div class="cat"><span class="ic">' + IC[i] + '</span>' + e[0] + '</div><div class="q">' + e[1] + '</div><button class="copy" data-i="' + i + '">Copia richiesta</button></div>').join('');
 

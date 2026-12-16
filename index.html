@@ -7,52 +7,50 @@
 <meta name="description" content="Il rally di Natale sull'S&P 500 controllato su 45 anni con Claude e il Forecaster Terminal, e una guida a cosa è l'MCP del Forecaster, come funziona, come collegarlo e cosa puoi chiedere.">
 <style>
 :root{
-  --bg:#04060d; --card:#0a0f1e; --card2:#0e1530; --line:#1a2342; --text:#e9edf8; --muted:#8f9abb;
-  --blue:#4A89FF; --deep:#2504FF; --cyan:#00D5FF; --neg:#ff6b7a;
+  --bg:#ffffff; --card:#ffffff; --card2:#f1f6ff; --line:#d6e1f7; --text:#0b1b4d; --muted:#5b6b94;
+  --blue:#4A89FF; --deep:#2504FF; --cyan:#00D5FF; --neg:#e0354b; --cy:#0086b3;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:
-  radial-gradient(900px 480px at 80% -8%,rgba(37,4,255,.28),transparent 60%),
-  radial-gradient(700px 400px at 5% 12%,rgba(0,213,255,.10),transparent 60%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 85% -8%,rgba(74,137,255,.20),transparent 60%),radial-gradient(700px 420px at 0 10%,rgba(0,213,255,.13),transparent 60%),linear-gradient(180deg,#f4f8ff,#ffffff 40%)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 header.top{padding:22px 0;border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.fcl{height:30px;width:auto;color:#fff;display:block}
+.fcl{height:30px;width:auto;color:#0b1b4d;display:block}
 .src{color:var(--muted);font-size:13px}
 .hero{padding:52px 0 18px}
 .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,213,255,.35);padding:4px 10px;border-radius:999px}
 h1{font-size:clamp(30px,5.2vw,50px);line-height:1.1;margin:18px 0 16px;letter-spacing:-.02em}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:#c6cde2;max-width:760px;margin:0 0 18px}
+.lead{font-size:18px;color:#33426e;max-width:760px;margin:0 0 18px}
 section{padding:30px 0}
 h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px;letter-spacing:-.01em}
 h3{font-size:17px;margin:0 0 6px}
-p{margin:0 0 12px;color:#c6cde2}
+p{margin:0 0 12px;color:#33426e}
 .muted{color:var(--muted)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
 .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px}
-.card .big{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(90deg,#fff,#9fc0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card .big.neg{background:linear-gradient(90deg,#ffd0d5,var(--neg));-webkit-background-clip:text;background-clip:text}
+.card .big{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(90deg,#0b1b4d,#2f6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .big.neg{background:linear-gradient(90deg,#e0354b,#ff7a89);-webkit-background-clip:text;background-clip:text}
 .card .lab{margin-top:6px;color:var(--muted);font-size:14px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .chart{width:100%;height:auto;display:block}
 .cap{min-height:26px;margin-top:10px;color:var(--muted);font-size:14px}
 .cap b{color:var(--text)}
-.note{border-left:3px solid var(--deep);padding:10px 14px;background:rgba(37,4,255,.08);border-radius:0 10px 10px 0;color:#c6cde2;font-size:15px}
+.note{border-left:3px solid var(--deep);padding:10px 14px;background:rgba(37,4,255,.08);border-radius:0 10px 10px 0;color:#33426e;font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;position:sticky;top:0;background:var(--card)}
-td.pos{color:#8fb6ff} td.neg{color:var(--neg)}
+td.pos{color:#2f6bff} td.neg{color:var(--neg)}
 .scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 summary{cursor:pointer;font-weight:600}
 details[open] summary{margin-bottom:12px}
-ul.l{margin:0;padding-left:20px;color:#c6cde2}
+ul.l{margin:0;padding-left:20px;color:#33426e}
 ul.l li{margin:8px 0}
-ol.s{margin:8px 0 0;padding-left:20px;color:#c6cde2;font-size:15px}
+ol.s{margin:8px 0 0;padding-left:20px;color:#33426e;font-size:15px}
 ol.s li{margin:6px 0}
 a{color:var(--blue)}
 .cta{display:inline-block;margin:6px 10px 0 0;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,var(--deep),var(--blue));color:#fff;text-decoration:none;font-weight:600}
@@ -83,7 +81,7 @@ footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--muted);f
 /* ---- restyle ---- */
 header.top{position:sticky;top:0;z-index:20;background:rgba(4,6,13,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 nav.nv{display:flex;gap:6px;flex-wrap:wrap}
-nav.nv a{color:#c6cde2;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid transparent}
+nav.nv a{color:#33426e;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid transparent}
 nav.nv a:hover{border-color:var(--line);background:#0e1530}
 nav.nv a.hl{background:linear-gradient(90deg,var(--deep),var(--blue));color:#fff}
 .hero{padding:64px 0 26px;position:relative}
@@ -96,7 +94,7 @@ section{padding:42px 0}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--deep),var(--cyan));opacity:.9}
 .card:hover{transform:translateY(-3px);border-color:#2f4aa8;box-shadow:0 10px 30px rgba(37,4,255,.22)}
 .card .big{font-size:40px}
-.card .lab{font-size:15px;color:#aab4d4}
+.card .lab{font-size:15px;color:#4a5a86}
 .box{box-shadow:0 0 0 1px rgba(74,137,255,.08),0 20px 50px rgba(0,0,0,.35)}
 ul.l b{color:#fff;background:linear-gradient(transparent 62%,rgba(74,137,255,.35) 62%)}
 .note{border-left-width:4px;border-left-color:var(--cyan);background:rgba(0,213,255,.07)}
@@ -121,6 +119,50 @@ button.copy{transition:background .15s}
 .ex .q::before{content:"\201C";color:var(--cyan);font-size:26px;line-height:0;vertical-align:-6px;margin-right:4px}
 .cta{padding:14px 26px;font-size:17px;box-shadow:0 8px 28px rgba(37,4,255,.45)}
 @media (max-width:560px){#mcp.mcp{margin:30px -12px 0;border-radius:20px}.card .big{font-size:32px}nav.nv a:not(.hl){display:none}}
+
+/* ---- tema chiaro ---- */
+header.top{background:rgba(255,255,255,.85)}
+nav.nv a{color:#33426e}
+nav.nv a:hover{background:#eaf1ff}
+nav.nv a.hl{color:#fff}
+.eyebrow{color:var(--cy);border-color:rgba(0,134,179,.4);background:#f0faff}
+h1 em{background:linear-gradient(90deg,#2504FF,#00B4E6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{box-shadow:0 2px 12px rgba(37,60,160,.07)}
+.card:hover{border-color:#8fb0ff;box-shadow:0 12px 30px rgba(47,107,255,.18)}
+.box{box-shadow:0 10px 40px rgba(37,60,160,.10)}
+ul.l b{color:var(--text);background:linear-gradient(transparent 60%,rgba(0,213,255,.35) 60%)}
+.note{background:#eef6ff;border-left-color:#2f6bff;color:#33426e}
+th{background:#f1f6ff}
+details{background:#fff;box-shadow:0 2px 10px rgba(37,60,160,.06)}
+a{color:#1f4fd6}
+.cta{color:#fff;box-shadow:0 8px 24px rgba(37,4,255,.28)}
+.cta.ghost{background:#fff;color:var(--text);border:1px solid #b9ccf5;box-shadow:none}
+#mcp.mcp{background:radial-gradient(700px 320px at 90% 0,rgba(74,137,255,.25),transparent 65%),radial-gradient(600px 300px at 0 100%,rgba(0,213,255,.18),transparent 65%),linear-gradient(180deg,#eaf2ff,#f7faff);border:1px solid #c5d6f7;box-shadow:0 20px 60px rgba(37,60,160,.12)}
+#mcp h3::before{box-shadow:0 0 10px rgba(0,213,255,.7)}
+.step{background:#fff}
+.step::before{color:#fff}
+.addr{background:#fff;border-color:#8fb0ff;box-shadow:0 6px 24px rgba(47,107,255,.15)}
+.addr code{color:#1f3fbf}
+code.i{background:#eaf1ff;border-color:#c9d8f7;color:#1f3fbf}
+button.copy{background:#eaf1ff;color:#1f3fbf;border-color:#c5d6f7}
+button.copy:hover{background:#dbe8ff}
+.clients .card:first-child{border-color:#2f6bff;box-shadow:0 8px 30px rgba(47,107,255,.2)}
+.tag{color:var(--cy);border-color:rgba(0,134,179,.4)}
+.ex .cat{color:var(--cy)}
+.ex .q{color:var(--text)}
+.ex .q::before{color:#2f6bff}
+.ex .card{min-width:0}
+.ex{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.ex .ic{background:linear-gradient(135deg,#dbe6ff,#d2f6ff)!important}
+.limit{margin:34px 0 8px;padding:34px 28px;border-radius:24px;background:linear-gradient(135deg,#2504FF 0%,#2f6bff 55%,#00B4E6 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(37,4,255,.30)}
+.limit::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.limit h3{display:block!important;font-size:clamp(26px,4vw,38px);margin:0 0 12px;color:#fff;letter-spacing:-.02em}
+.limit h3::before{display:none!important}
+.limit p{color:#eaf2ff;font-size:17px;max-width:760px;position:relative;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px;position:relative;z-index:1}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;color:#fff}
+.limit .cta{background:#fff;color:#1f3fbf;box-shadow:0 8px 24px rgba(0,0,0,.2);margin-top:14px}
+footer{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -245,10 +287,17 @@ button.copy{transition:background .15s}
   <p style="margin-top:16px">C'è una prova gratuita di 7 giorni. L'MCP è un componente aggiuntivo, quindi controlla i piani su <a href="https://forecaster.biz/pricing/" target="_blank" rel="noopener">forecaster.biz/pricing</a>.</p>
 
   <h3 id="esempi" style="margin-top:34px">Cosa puoi chiedere</h3>
-  <p>Alcune richieste da copiare e incollare nella chat. Cambia il titolo o il periodo come preferisci.</p>
+  <p>Dieci richieste complesse da copiare e incollare nella chat. Cambia importi, strumenti e periodi come preferisci.</p>
   <div class="ex" id="ex"></div>
 
-  <p style="margin-top:8px">
+  <div class="limit">
+    <h3>Il limite è la fantasia</h3>
+    <p>Gli esempi sopra sono solo un punto di partenza. Claude legge i dati del Forecaster e li elabora con il calcolo in codice, quindi qualsiasi ragionamento che puoi scrivere come procedura sui dati si può provare, anche con più strumenti insieme. Descrivi l'idea come la spiegheresti a un collega e lascia che sia Claude a trovare gli strumenti e a fare i conti.</p>
+    <div class="chips"><span>una tua strategia da mettere alla prova</span><span>due strumenti messi a confronto</span><span>un'idea letta su un libro o in rete</span><span>una regola che usi da anni</span><span>il caso che nessuno ha mai testato</span></div>
+    <p style="font-size:15px;margin-bottom:0">Ricorda che ogni risultato è storico, senza intervallo di confidenza, e che le ipotesi su costi e tasse le scegli tu.</p>
+  </div>
+
+  <p style="margin-top:20px">
     <a class="cta" href="https://forecaster.biz/mcp/" target="_blank" rel="noopener">Collega il tuo chatbot</a>
     <a class="cta ghost" href="https://forecaster.biz/" target="_blank" rel="noopener">Vai a forecaster.biz</a>
   </p>
@@ -288,15 +337,15 @@ $('cards').innerHTML = [
   const n = rows.length, slot = (W - m.l - m.r) / n, bw = slot * 0.72;
   let s = '<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00D5FF"/><stop offset="1" stop-color="#2504FF"/></linearGradient></defs>';
   [-400, 0, 400, 800].forEach(t => {
-    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#3a4770' : '#18213d') + '"/>';
-    s += '<text x="' + (m.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="#8f9abb" font-size="12">' + nf.format(t) + '</text>';
+    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#9fb0d8' : '#e3ebfa') + '"/>';
+    s += '<text x="' + (m.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="#6b7aa3" font-size="12">' + nf.format(t) + '</text>';
   });
   rows.forEach((r, i) => {
     const v = e10k(r), x = m.l + i * slot + (slot - bw) / 2, y0 = y(0), y1 = y(v);
     s += '<rect class="b1" data-i="' + i + '" x="' + x.toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(Math.abs(y1 - y0), 1.5).toFixed(1) + '" rx="2" fill="' + (v >= 0 ? 'url(#bg1)' : '#ff6b7a') + '"/>';
-    if ((r.y - 1981) % 4 === 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#8f9abb" font-size="12">' + r.y + '</text>';
+    if ((r.y - 1981) % 4 === 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#6b7aa3" font-size="12">' + r.y + '</text>';
   });
-  s += '<text x="' + m.l + '" y="11" fill="#8f9abb" font-size="12">euro su 10.000</text>';
+  s += '<text x="' + m.l + '" y="11" fill="#6b7aa3" font-size="12">euro su 10.000</text>';
   const svg = $('ch1'); svg.innerHTML = s;
   const show = i => { const r = rows[i]; $('cap1').innerHTML = '<b>' + r.y + '</b>: ' + eur(e10k(r)) + ' (' + pct(r.r) + ') · dal ' + dmy(r.bd) + ' al ' + dmy(r.ed); };
   svg.addEventListener('pointerover', ev => { const t = ev.target; if (t.classList && t.classList.contains('b1')) show(+t.dataset.i); });
@@ -317,19 +366,18 @@ $('alltb').innerHTML = rows.slice().reverse().map(r =>
   '</td><td class="' + (r.r >= 0 ? 'pos' : 'neg') + '">' + pct(r.r) + '</td><td class="' + (r.r >= 0 ? 'pos' : 'neg') + '">' + eur(e10k(r)) + '</td></tr>').join('');
 
 // example prompts
-const IC = ['🔎','⚖️','🕴️','📉','🛢️','📅','🏛️','🧮','🧪','🌍','⭐'];
+const IC = ['📈','🔀','🌪️','⏳','⚖️','🧾','🎛️','🔁','🧪','🎯'];
 const EX = [
-  ['Analisi di un titolo', 'Fammi un\'analisi completa di Apple: fair value, punteggi, operazioni degli insider, stagionalità e giudizi degli analisti.'],
-  ['Valutazione', 'Tesla è troppo cara rispetto ai suoi fair value?'],
-  ['Insider', 'Quali aziende hanno avuto almeno 3 insider in acquisto negli ultimi 30 giorni?'],
-  ['Analisi tecnica', 'Nvidia è in ipervenduto? Controlla divergenze e forza relativa.'],
-  ['Posizionamento COT', 'Come sono posizionati i grandi speculatori sul petrolio WTI?'],
-  ['Stagionalità', 'Il rally di Natale funziona sull\'S&P 500? Controllalo dal 1981 e fai l\'esempio su 10.000 euro.'],
-  ['Politici americani', 'Quali titoli hanno comprato di recente i politici americani, e li hanno comprati anche gli insider?'],
-  ['Screener', 'Trovami azioni con utili in crescita, poco debito e prezzo vicino ai minimi dell\'ultimo anno.'],
-  ['Backtest', 'Fai un backtest su nove azioni del Dow in base a crescita di utili e ricavi.'],
-  ['Macro', 'Come ha reagito l\'S&P 500 dopo gli ultimi dati sull\'inflazione?'],
-  ['Watchlist e calendario', 'Salva questi titoli in una watchlist e metti nel mio calendario i loro utili dei prossimi giorni.']
+  ['Proiezioni a forchetta', 'Prendi un portafoglio 60% azionario globale e 40% obbligazionario, con un versamento mensile di 500 euro. Usando la storia dei prezzi, simula gli scenari P10, P50 e P90 a 3, 5, 10 e 20 anni, con ribilanciamento annuale. Mostrami anche quanto differiscono il rendimento geometrico e quello aritmetico.'],
+  ['Rischio sequenza dei rendimenti', 'Prendi la stessa serie di rendimenti annui dell\'S&P 500 e confrontala con la stessa serie in ordine invertito, con un prelievo annuo fisso e poi uno in percentuale. Dimmi a quale tasso di prelievo il portafoglio regge in entrambi gli ordini senza esaurirsi troppo presto.'],
+  ['Stress test sui regimi macro', 'Confronta un 60/40, un multi-asset, oro più materie prime e obbligazioni a breve nei periodi in cui azioni e obbligazioni sono scese insieme, come il 2022. Aggiungi gli indicatori macro di inflazione e tassi di quegli anni e dimmi quali asset hanno fatto da ammortizzatore.'],
+  ['Drawdown e tempo sott\'acqua', 'Calcola massimo drawdown, durata media dei drawdown e tempo di recupero per tre allocazioni: 100% azionario globale, 80/20 e un portafoglio con quota difensiva. Poi dimmi quanti anni sott\'acqua ci sono stati nel caso peggiore per ciascuna.'],
+  ['PAC, Lump Sum e Value Averaging', 'Confronta ingresso unico, PAC a rata fissa e Value Averaging su finestre mobili di 12, 24 e 36 mesi sull\'S&P 500, dal 1981. Quanto costa in media aspettare in liquidità, e in quante finestre il PAC ha battuto l\'ingresso unico?'],
+  ['Costi, tasse e slippage', 'Fai la stessa simulazione prima al lordo e poi al netto: TER dello 0,2% contro 1,5%, imposta del 26% sulle plusvalenze, ribilanciamento mensile contro bande del 5%. Dimmi di quanto cambia il capitale finale a 20 anni.'],
+  ['Sensibilità ai parametri', 'Su una simulazione a 20 anni con versamento mensile, fai variare un parametro alla volta: rendimento atteso più o meno 2%, volatilità più o meno 4%, versamento più o meno 15%, orizzonte più o meno 3 anni. Costruisci la classifica tornado e dimmi cosa conta di più.'],
+  ['Regole di ribilanciamento', 'Confronta nessun ribilanciamento, ribilanciamento trimestrale, semestrale e annuale e ribilanciamento a soglia del 5%, su un portafoglio azioni, obbligazioni e oro. Mettimi in tabella rendimento, volatilità, drawdown e numero di operazioni.'],
+  ['Walk-forward e anti-overfitting', 'Prendi la stagionalità del petrolio, calibrala sul periodo 1990-2010 e validala fuori campione dal 2011 a oggi con il walk-forward del terminale. Poi ripeti con una finestra di calibrazione più corta e dimmi quanto peggiora il risultato.'],
+  ['Obiettivi multipli', 'Modella tre obiettivi insieme: 20.000 euro tra 3 anni, 60.000 euro tra 7 anni e un capitale per la pensione tra 20 anni. Per ogni obiettivo stima la probabilità di successo con un\'allocazione dedicata e dimmi dove conviene separare il rischio.']
 ];
 $('ex').innerHTML = EX.map((e, i) => '<div class="card"><div class="cat"><span class="ic">' + IC[i] + '</span>' + e[0] + '</div><div class="q">' + e[1] + '</div><button class="copy" data-i="' + i + '">Copia richiesta</button></div>').join('');
 

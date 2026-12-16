@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rally di Natale con Claude e il Forecaster Terminal: come collegare l'MCP</title>
-<meta name="description" content="Il rally di Natale sull'S&P 500 controllato su 45 anni con Claude e il Forecaster Terminal, e una guida a cosa è l'MCP del Forecaster, come funziona, come collegarlo e cosa puoi chiedere.">
+<title>Rally di Natale: ho messo alla prova 45 anni di Borsa</title>
+<meta name="description" content="Il rally di Natale sull'S&amp;P 500 controllato su 45 anni di dati con il Forecaster Terminal e un'AI, più la guida per collegare l'MCP del Forecaster al tuo assistente.">
 <style>
 :root{--ink:#0b0b0f;--ink2:#15161f;--line:#e4e8f2;--gray:#f4f6fb;--text:#0b0b0f;--muted:#5d6580;--blue:#2f6bff;--deep:#2504FF;--cyan:#00D5FF;--neg:#e0354b;--cy:#0086b3}
 *{box-sizing:border-box}
@@ -106,6 +106,91 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:13px;margin-top:20px}
 #mcp .clients .card:first-child h3{color:#fff}
 @media (max-width:700px){.ex{grid-template-columns:1fr}}
 @media (max-width:560px){.hero{padding-top:40px}.card .big{font-size:36px}button.copy{margin-left:0}#mcp.mcp{margin:40px -12px 0;border-radius:30px;padding:44px 16px 36px}.limit{padding:30px 22px;border-radius:30px}nav.nv a:not(.hl){display:none}}
+
+/* ===== mobile first, 2026-12 ===== */
+body{font-size:15px;line-height:1.5}
+.wrap{padding:0 18px}
+header.top .wrap{padding-top:12px;padding-bottom:12px}
+.fcl{height:26px}
+nav.nv a{font-size:14px;padding:8px 14px}
+.hero{padding:30px 0 10px}
+.eyebrow{font-size:12px;padding:6px 12px}
+h1{font-size:clamp(32px,9.5vw,68px);line-height:1.02;margin:16px 0 14px}
+.lead{font-size:16px;margin-bottom:18px}
+section{padding:34px 0}
+h2{font-size:clamp(25px,6.5vw,42px);margin-bottom:12px}
+h3{font-size:17px}
+p{font-size:14.5px}
+.small{font-size:13px}
+.cta{padding:14px 24px;font-size:15px}
+/* schede numeri */
+.grid{grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+@media (min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+#cards .card{padding:15px 16px;border-radius:20px;min-height:0;display:block;background:linear-gradient(160deg,#20233a,#0b0b0f)}
+#cards .card:nth-child(1){background:linear-gradient(160deg,#1c1660,#0b0b0f)}
+#cards .card:nth-child(3){background:linear-gradient(160deg,#15161f,#000)}
+#cards .card:nth-child(4){background:linear-gradient(160deg,#2a1218,#0b0b0f)}
+.card .big{font-size:27px;line-height:1.1}
+.card .big.sm{font-size:19px;line-height:1.25}
+.card .lab{margin-top:8px;font-size:13px;line-height:1.35}
+.g{color:#4ade80;-webkit-text-fill-color:#4ade80}
+.r{color:#ff7a89;-webkit-text-fill-color:#ff7a89}
+.up{color:#0a9a55;font-weight:700}
+.dn{color:#d92d45;font-weight:700}
+td.pos{color:#0a9a55} td.neg{color:#d92d45}
+/* grafico */
+.box{padding:16px 14px 14px;border-radius:24px}
+.ct{font-size:16px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px 4px;color:var(--ink)}
+.cap{font-size:15px;color:var(--ink);min-height:44px;margin:10px 4px 0}
+.cap b{font-size:16px}
+/* sottolineature */
+ul.l{padding-left:18px;font-size:14.5px}
+ul.l b{color:#14088f;font-weight:800;background:linear-gradient(90deg,#14088f,#2504FF 55%,#2f6bff) 0 100%/100% 3px no-repeat;padding-bottom:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{font-size:13.5px;padding:14px 16px}
+details{padding:15px 18px}
+/* MCP */
+#mcp.mcp{padding:40px 16px 32px;margin:30px -18px 0;border-radius:30px}
+#mcp h3{font-size:18px}
+#mcp h3::before{width:9px;height:9px}
+.steps{grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media (min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding:14px 14px 15px;border-radius:20px}
+.step::before{width:26px;height:26px;font-size:13px;margin-bottom:8px}
+.step p{font-size:14px;line-height:1.35}
+.addr{padding:11px 14px;border-radius:16px;margin:12px 0}
+.addr code{font-size:15px}
+button.copy{padding:8px 14px;font-size:12.5px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px 10px;border:1.5px solid var(--line);background:#fff;border-radius:18px;cursor:pointer;font:700 11.5px system-ui;color:var(--ink);transition:all .15s}
+.tile .lg{width:30px;height:30px;display:block}
+.tile.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 8px 20px rgba(11,11,15,.25)}
+.tile.on svg[fill="currentColor"]{color:#fff}
+.tile:not(.on) svg[fill="currentColor"]{color:var(--ink)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:14px}
+.panel[hidden],.pn[hidden]{display:none}
+.panel ol.s{margin:0;font-size:14.5px}
+.panel p{font-size:14.5px}
+/* esempi */
+.ex{grid-template-columns:1fr;gap:10px;margin:14px 0}
+@media (min-width:760px){.ex{grid-template-columns:repeat(2,1fr)}}
+.ex .card{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;border-radius:20px}
+.ex .ic{flex:none;display:inline-flex;width:38px;height:38px;border-radius:12px;background:var(--ink);align-items:center;justify-content:center;font-size:17px}
+.ex .tx{flex:1;min-width:0}
+.ex .t{font-size:15px;font-weight:800;letter-spacing:-.015em;color:var(--ink);line-height:1.25}
+.ex .sb{font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+.ex button.copy{flex:none;margin:0;align-self:center}
+/* limite */
+.limit{padding:30px 22px;border-radius:30px}
+#mcp .limit h3{display:block;color:#fff;font-size:clamp(30px,8vw,52px);margin:0 0 12px}
+#mcp .limit h3::before{display:none}
+.limit p{font-size:15px;color:#d5daf0}
+.chips span{font-size:13px;padding:7px 12px}
+/* footer */
+footer{padding:28px 0 44px;font-size:13px;line-height:1.55}
+footer p{font-size:13px;margin:0 0 12px}
+footer .disc{color:var(--muted)}
+footer a{color:var(--ink)}
+@media (min-width:760px){body{font-size:16px}.card .big{font-size:34px}.tile{font-size:13px}}
 </style>
 </head>
 <body>
@@ -121,9 +206,9 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:13px;margin-top:20px}
 
 <div class="hero">
   <span class="eyebrow">S&amp;P 500 · dal 1981 al 2025</span>
-  <h1>Rally di Natale: ho fatto il controllo con <em>Claude e il Forecaster Terminal</em></h1>
-  <p class="lead">Si dice che a fine dicembre la borsa sale quasi sempre. Ho collegato Claude al Forecaster Terminal tramite MCP e ho controllato 45 anni di prezzi giornalieri. In fondo trovi come funziona l'MCP e come collegarlo.</p>
-  <a class="cta" href="#mcp">Vai alla guida all'MCP</a>
+  <h1>Rally di Natale: ho messo alla prova <em>45 anni di Borsa</em></h1>
+  <p class="lead">Si dice che a fine dicembre la Borsa sale quasi sempre. Ho collegato un'AI ai dati del Forecaster Terminal e ho controllato ogni anno dal 1981. In fondo trovi come collegarla anche tu.</p>
+  <a class="cta" href="#mcp">Come si collega</a>
 </div>
 
 <!-- ============ RALLY DI NATALE, IN SINTESI ============ -->
@@ -132,13 +217,14 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:13px;margin-top:20px}
   <p>Lo ha descritto Yale Hirsch nel 1972 e riguarda sette sedute: le ultime cinque di dicembre e le prime due di gennaio. Ho applicato la variazione di quei giorni a 10.000 euro, anno per anno.</p>
   <div class="grid" id="cards"></div>
   <div class="box">
-    <svg id="ch1" class="chart" viewBox="0 0 1000 340" role="img" aria-label="Guadagno o perdita su 10.000 euro nel rally di Natale, per ogni anno dal 1981 al 2025"></svg>
-    <div class="cap" id="cap1">Guadagno o perdita su 10.000 euro, anno per anno. Passa sopra una barra, o toccala, per il dettaglio.</div>
+    <div class="ct">Guadagno o perdita su 10.000 euro, anno per anno</div>
+    <svg id="ch1" class="chart" role="img" aria-label="Guadagno o perdita su 10.000 euro nel rally di Natale, per ogni anno dal 1981 al 2025"></svg>
+    <div class="cap" id="cap1">Tocca una barra per vedere l'anno.</div>
   </div>
   <ul class="l" style="margin-top:16px">
-    <li><b>Si è indebolito.</b> Tra il 2010 e il 2019 il guadagno medio è stato di <span id="d2010"></span>, contro <span id="d2000"></span> del decennio precedente. Il 2023, il 2024 e il 2025 sono in perdita, di <span id="y2023"></span>, <span id="y2024"></span> e <span id="y2025"></span>.</li>
-    <li><b>L'anno dopo.</b> Dopo un rally mancato l'S&amp;P 500 è salito l'anno successivo nel <span id="p1"></span> dei casi, dopo un rally riuscito nell'<span id="p2"></span>. I rally mancati sono solo <span id="failn"></span>, quindi il campione è piccolo.</li>
-    <li><b>Oggi.</b> Chiusura del 15 dicembre 2026: 6.893 punti, -7,1% su un mese e -5,0% su una settimana. La finestra di quest'anno va dal 24 dicembre 2026 al 5 gennaio 2027.</li>
+    <li><b>Si è indebolito.</b> Tra il 2010 e il 2019 il guadagno medio è stato di <span class="up" id="d2010"></span>, contro <span class="up" id="d2000"></span> del decennio precedente. Il 2023, il 2024 e il 2025 sono in perdita, di <span class="dn" id="y2023"></span>, <span class="dn" id="y2024"></span> e <span class="dn" id="y2025"></span>.</li>
+    <li><b>L'anno dopo.</b> Dopo un rally mancato l'S&amp;P 500 è salito l'anno successivo nel <span class="up" id="p1"></span> dei casi, dopo un rally riuscito nell'<span class="up" id="p2"></span>. I rally mancati sono solo <span id="failn"></span>, quindi il campione è piccolo.</li>
+    <li><b>Oggi.</b> Chiusura del 15 dicembre 2026: 6.893 punti, <span class="dn">-7,1%</span> su un mese e <span class="dn">-5,0%</span> su una settimana. La finestra di quest'anno va dal 24 dicembre 2026 al 5 gennaio 2027.</li>
   </ul>
   <div class="note" style="margin-top:14px">L'esempio dei 10.000 euro è di fantasia: i prezzi sono dell'S&amp;P 500 in dollari e il conto non considera cambio, costi e tasse. Sono dati storici, non una previsione e non un consiglio di investimento.</div>
 </section>
@@ -166,82 +252,63 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:13px;margin-top:20px}
 <!-- ============ MCP ============ -->
 <section id="mcp" class="mcp">
   <span class="eyebrow">La guida</span>
-  <h2 style="margin-top:14px">L'MCP del Forecaster: come funziona e come collegarlo</h2>
+  <h2 style="margin-top:12px">Collega un'AI al Forecaster</h2>
+  <p>MCP è lo standard che permette a un assistente AI di collegarsi a strumenti e dati esterni. Con il server MCP del Forecaster l'assistente legge i dati del terminale (stagionalità, COT, insider, fair value, screener) e risponde con quelli, senza andare a memoria.</p>
 
-  <h3 style="margin-top:18px">Cos'è</h3>
-  <p>MCP sta per Model Context Protocol, uno standard aperto che permette a un'app di intelligenza artificiale di collegarsi a strumenti e dati esterni. Il server MCP del Forecaster collega il tuo chatbot ai dati del Forecaster Terminal: stagionalità, posizionamento COT, operazioni degli insider, fair value, screener e altro. Il chatbot non risponde a memoria: chiede i dati al terminale e ragiona su quelli.</p>
-
-  <h3 style="margin-top:22px">Come funziona</h3>
+  <h3>Come funziona</h3>
   <div class="steps">
-    <div class="step"><p><b>Scrivi la richiesta</b> in italiano, come la diresti a una persona.</p></div>
-    <div class="step"><p><b>Claude sceglie gli strumenti</b> del Forecaster che servono e li chiama.</p></div>
-    <div class="step"><p><b>Il terminale restituisce i dati</b>: prezzi, statistiche, calendari, operazioni.</p></div>
-    <div class="step"><p><b>Claude fa i conti</b>, anche in codice, e risponde con i numeri.</p></div>
+    <div class="step"><p><b>Scrivi la richiesta</b> in italiano.</p></div>
+    <div class="step"><p><b>L'AI sceglie</b> gli strumenti del Forecaster che servono.</p></div>
+    <div class="step"><p><b>Il terminale</b> restituisce i dati.</p></div>
+    <div class="step"><p><b>L'AI fa i conti</b> e risponde.</p></div>
   </div>
-  <div class="note">In questa pagina: per il rally di Natale Claude ha cercato l'S&amp;P 500 nel terminale, ha scaricato i prezzi giornalieri dal 1981, li ha confrontati con le statistiche stagionali del Forecaster e ha rifatto i conti in codice per controllare i risultati.</div>
 
-  <h3 style="margin-top:26px">Come collegarlo</h3>
-  <p>Serve un account Forecaster: ogni chatbot ti porta al login del Forecaster e poi ti chiede di autorizzare l'accesso. L'indirizzo del server è questo.</p>
-  <div class="addr"><code id="addr">https://mcp.forecaster.biz</code><button class="copy" data-copy="https://mcp.forecaster.biz">Copia indirizzo</button></div>
-
-  <div class="clients">
-    <div class="card">
-      <h3>Claude <span class="tag">il più rapido</span></h3>
-      <ol class="s">
-        <li>Apri <a href="https://claude.ai/directory/forecaster-terminal" target="_blank" rel="noopener">claude.ai/directory/forecaster-terminal</a> e premi <b>Add</b>.</li>
-        <li>Accedi a Forecaster e premi <b>Authorize</b>.</li>
-        <li>Apri una nuova chat: Forecaster compare tra i connettori.</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h3>ChatGPT</h3>
-      <ol class="s">
-        <li>Apri <b>Plugins</b>, premi <b>Add</b>, poi <b>Add custom MCP server</b>.</li>
-        <li>Nome <b>Forecaster</b>, indirizzo del server qui sopra.</li>
-        <li>Spunta <b>I understand and want to continue</b> e premi <b>Create as a plugin</b>.</li>
-        <li>Accedi a Forecaster e premi <b>Authorize</b>.</li>
-        <li>In chat scrivi <b>@</b> e scegli Forecaster.</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h3>Grok</h3>
-      <ol class="s">
-        <li>Vai su <a href="https://grok.com/connectors" target="_blank" rel="noopener">grok.com/connectors</a> e premi <b>Add a custom connector</b>.</li>
-        <li>Nome <b>Forecaster</b>, indirizzo del server qui sopra.</li>
-        <li>Premi <b>Add MCP</b>, accedi e autorizza.</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h3>Gemini</h3>
-      <ol class="s">
-        <li>Clicca l'ingranaggio, poi <b>Developer Mode</b> e <b>Create new</b>.</li>
-        <li>Incolla l'indirizzo e premi <b>Next</b>.</li>
-        <li>Spunta la casella, premi <b>Connect</b> e poi <b>Agree and continue</b>.</li>
-        <li>Accedi, premi <b>Authorize</b> e consenti l'accesso, poi <b>Connect</b> per salvare.</li>
-        <li>Tieni attiva <b>Keep Activity</b>, poi in chat scrivi <b>@</b> e scegli Forecaster.</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h3>Altri strumenti</h3>
-      <p style="font-size:15px;margin:0">Per <b>Cursor</b> e <b>VS Code</b> sul sito c'è l'installazione con un clic. Nella guida sono elencati anche Claude Code, Codex e Perplexity.</p>
-      <p style="margin:10px 0 0"><a href="https://forecaster.biz/mcp/" target="_blank" rel="noopener">Guida completa su forecaster.biz/mcp</a></p>
-    </div>
+  <h3 style="margin-top:26px">Come lo collego a:</h3>
+  <div class="addr"><code id="addr">https://mcp.forecaster.biz</code><button class="copy" data-copy="https://mcp.forecaster.biz">Copia</button></div>
+  <div class="tiles">
+    <button class="tile on" data-k="claude"><svg class="lg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg><span>Claude</span></button>
+    <button class="tile" data-k="chatgpt"><svg class="lg" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg><span>ChatGPT</span></button>
+    <button class="tile" data-k="grok"><svg class="lg" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg><span>Grok</span></button>
+    <button class="tile" data-k="gemini"><svg class="lg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg><span>Gemini</span></button>
+    <button class="tile" data-k="perplexity"><svg class="lg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z" fill="#22B8CD" fill-rule="nonzero"></path></svg><span>Perplexity</span></button>
   </div>
-  <p style="margin-top:16px">C'è una prova gratuita di 7 giorni. L'MCP è un componente aggiuntivo, quindi controlla i piani su <a href="https://forecaster.biz/pricing/" target="_blank" rel="noopener">forecaster.biz/pricing</a>.</p>
+  <div class="panel">
+    <div class="pn" data-k="claude"><ol class="s">
+      <li>Apri <a href="https://claude.ai/directory/forecaster-terminal" target="_blank" rel="noopener">la pagina di Forecaster su Claude</a> e premi <b>Add</b>.</li>
+      <li>Accedi a Forecaster e premi <b>Authorize</b>.</li>
+      <li>In una nuova chat, Forecaster è tra i connettori.</li></ol></div>
+    <div class="pn" data-k="chatgpt" hidden><ol class="s">
+      <li>Apri <b>Plugins</b>, premi <b>Add</b> e poi <b>Add custom MCP server</b>.</li>
+      <li>Nome <b>Forecaster</b>, indirizzo del server qui sopra.</li>
+      <li>Spunta <b>I understand and want to continue</b> e premi <b>Create as a plugin</b>.</li>
+      <li>Accedi a Forecaster e premi <b>Authorize</b>.</li>
+      <li>In chat scrivi <b>@</b> e scegli Forecaster.</li></ol></div>
+    <div class="pn" data-k="grok" hidden><ol class="s">
+      <li>Vai su <a href="https://grok.com/connectors" target="_blank" rel="noopener">grok.com/connectors</a> e aggiungi un connettore personalizzato.</li>
+      <li>Nome <b>Forecaster</b>, indirizzo del server qui sopra.</li>
+      <li>Premi <b>Add MCP</b>, accedi e autorizza.</li></ol></div>
+    <div class="pn" data-k="gemini" hidden><ol class="s">
+      <li>Apri l'ingranaggio, poi <b>Developer Mode</b> e <b>Create new</b>.</li>
+      <li>Incolla l'indirizzo, premi <b>Next</b>, spunta la casella, poi <b>Connect</b> e <b>Agree and continue</b>.</li>
+      <li>Accedi, premi <b>Authorize</b> e poi <b>Connect</b> per salvare. Tieni attiva <b>Keep Activity</b>.</li>
+      <li>In chat scrivi <b>@</b> e scegli Forecaster.</li></ol></div>
+    <div class="pn" data-k="perplexity" hidden><p style="margin:0">Si collega dalla pagina dei <a href="https://www.perplexity.ai/account/connectors" target="_blank" rel="noopener">connettori di Perplexity</a>. I passaggi esatti sono nella <a href="https://forecaster.biz/mcp/" target="_blank" rel="noopener">guida del Forecaster</a>.</p></div>
+  </div>
+  <p class="small">Per Cursor, VS Code, Claude Code e Codex c'è la <a href="https://forecaster.biz/mcp/" target="_blank" rel="noopener">guida completa</a>. C'è una prova gratuita di 7 giorni. L'MCP è un componente aggiuntivo: i piani sono su <a href="https://forecaster.biz/pricing/" target="_blank" rel="noopener">forecaster.biz/pricing</a>.</p>
 
-  <h3 id="esempi" style="margin-top:34px">Cosa puoi chiedere</h3>
-  <p>Dieci richieste da copiare e incollare nella chat. Cambia importi, strumenti e periodi come preferisci.</p>
+  <h3 id="esempi" style="margin-top:30px">Cosa puoi chiedere</h3>
+  <p>Tocca <b>Copia</b> e incolla la richiesta nella chat. Cambia importi e periodi come preferisci.</p>
   <div class="ex" id="ex"></div>
 
   <div class="limit">
     <h3>Il limite è la fantasia</h3>
-    <p>Gli esempi sopra sono solo un punto di partenza. Claude legge i dati del Forecaster e li elabora con il calcolo in codice, quindi qualsiasi ragionamento che puoi scrivere come procedura sui dati si può provare, anche con più strumenti insieme. Descrivi l'idea come la spiegheresti a un collega e lascia che sia Claude a trovare gli strumenti e a fare i conti.</p>
+    <p>Gli esempi sono solo un punto di partenza. L'AI legge i dati del Forecaster e li elabora con il calcolo in codice, quindi qualsiasi ragionamento che puoi scrivere come procedura sui dati si può provare, anche con più strumenti insieme. Descrivi l'idea come la spiegheresti a un collega e lascia che sia l'AI a trovare gli strumenti e a fare i conti.</p>
     <div class="chips"><span>una tua strategia da mettere alla prova</span><span>due strumenti messi a confronto</span><span>un'idea letta su un libro o in rete</span><span>una regola che usi da anni</span><span>il caso che nessuno ha mai testato</span></div>
-    <p style="font-size:15px;margin-bottom:0">Ricorda che ogni risultato è storico, senza intervallo di confidenza, e che le ipotesi su costi e tasse le scegli tu.</p>
+    <p class="small" style="margin-bottom:0">Ogni risultato è storico, senza intervallo di confidenza, e le ipotesi su costi e tasse le scegli tu.</p>
   </div>
 
   <p style="margin-top:20px">
-    <a class="cta" href="https://forecaster.biz/mcp/" target="_blank" rel="noopener">Collega il tuo chatbot</a>
+    <a class="cta" href="https://forecaster.biz/mcp/" target="_blank" rel="noopener">Collega il tuo assistente</a>
     <a class="cta ghost" href="https://forecaster.biz/" target="_blank" rel="noopener">Vai a forecaster.biz</a>
   </p>
 </section>
@@ -249,7 +316,11 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:13px;margin-top:20px}
 </main>
 
 <footer>
-  <div class="wrap">Logo e marchio Forecaster appartengono ai rispettivi proprietari. Dati dal Forecaster Terminal, elaborati con Claude. Dati storici al 15 dicembre 2026. Le richieste di esempio sono spunti, non raccomandazioni di investimento.</div>
+  <div class="wrap">
+    <p class="disc">Dati storici dal Forecaster Terminal al 15 dicembre 2026. I risultati passati non garantiscono quelli futuri e le richieste di esempio non sono consigli di investimento.</p>
+    <p><b>ELP SA</b><br>Corso San Gottardo 8A, 6830 Chiasso, Switzerland<br><a href="tel:+41912281077">+41 91 2281077</a><br><a href="mailto:info@forecaster.biz">info@forecaster.biz</a></p>
+    <p>Copyright © 2026 Forecaster. All rights reserved.</p>
+  </div>
 </footer>
 
 <script>
@@ -267,32 +338,42 @@ const plain = v => nf.format(Math.abs(Math.round(v)));
 // cards
 const best = rows.reduce((a, b) => b.r > a.r ? b : a), worst = rows.reduce((a, b) => b.r < a.r ? b : a);
 $('cards').innerHTML = [
-  [Math.round(S.up / S.n * 100) + '%', 'degli anni in guadagno (' + S.up + ' su ' + S.n + ')', ''],
-  [eur(S.mean * 100), 'guadagno medio in sette sedute, contro circa 25 € in sette sedute qualsiasi (stima)', ''],
-  [eur(e10k(best)) + ' / ' + eur(e10k(worst)), 'anno migliore (' + best.y + ') e peggiore (' + worst.y + ')', ''],
-  ['3 anni di fila', 'in perdita: 2023, 2024 e 2025', 'neg']
-].map(c => '<div class="card"><div class="big ' + c[2] + '" style="' + (c[0].length > 12 ? 'font-size:24px' : '') + '">' + c[0] + '</div><div class="lab">' + c[1] + '</div></div>').join('');
+  ['<span class="g">' + Math.round(S.up / S.n * 100) + '%</span>', 'degli anni in guadagno (' + S.up + ' su ' + S.n + ')', ''],
+  ['<span class="g">' + eur(S.mean * 100) + '</span>', 'guadagno medio in 7 sedute, contro circa 25 € di una settimana normale (stima)', ''],
+  ['<span class="g">' + eur(e10k(best)) + '</span> <span class="r">' + eur(e10k(worst)) + '</span>', 'anno migliore (' + best.y + ') e peggiore (' + worst.y + ')', 'sm'],
+  ['<span class="r">3 anni di fila</span>', 'in perdita: 2023, 2024 e 2025', 'sm']
+].map(c => '<div class="card"><div class="big ' + c[2] + '">' + c[0] + '</div><div class="lab">' + c[1] + '</div></div>').join('');
 
-// yearly bars
+// yearly bars (si ridisegna in base alla larghezza, cosi' sul telefono il testo resta leggibile)
 (function () {
-  const W = 1000, H = 340, m = { l: 62, r: 12, t: 16, b: 34 }, yMin = -500, yMax = 800;
-  const y = v => m.t + (yMax - v) / (yMax - yMin) * (H - m.t - m.b);
-  const n = rows.length, slot = (W - m.l - m.r) / n, bw = slot * 0.72;
-  let s = '<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00D5FF"/><stop offset="1" stop-color="#2504FF"/></linearGradient></defs>';
-  [-400, 0, 400, 800].forEach(t => {
-    s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#9fb0d8' : '#dde4f3') + '"/>';
-    s += '<text x="' + (m.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="#6b7aa3" font-size="12">' + nf.format(t) + '</text>';
-  });
-  rows.forEach((r, i) => {
-    const v = e10k(r), x = m.l + i * slot + (slot - bw) / 2, y0 = y(0), y1 = y(v);
-    s += '<rect class="b1" data-i="' + i + '" x="' + x.toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(Math.abs(y1 - y0), 1.5).toFixed(1) + '" rx="2" fill="' + (v >= 0 ? 'url(#bg1)' : '#ff6b7a') + '"/>';
-    if ((r.y - 1981) % 4 === 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#6b7aa3" font-size="12">' + r.y + '</text>';
-  });
-  s += '<text x="' + m.l + '" y="11" fill="#6b7aa3" font-size="12">euro su 10.000</text>';
-  const svg = $('ch1'); svg.innerHTML = s;
-  const show = i => { const r = rows[i]; $('cap1').innerHTML = '<b>' + r.y + '</b>: ' + eur(e10k(r)) + ' (' + pct(r.r) + ') · dal ' + dmy(r.bd) + ' al ' + dmy(r.ed); };
-  svg.addEventListener('pointerover', ev => { const t = ev.target; if (t.classList && t.classList.contains('b1')) show(+t.dataset.i); });
-  svg.addEventListener('click', ev => { const t = ev.target; if (t.classList && t.classList.contains('b1')) show(+t.dataset.i); });
+  const svg = $('ch1'), yMin = -500, yMax = 800;
+  let geo = null, lastW = 0;
+  const cls = v => v >= 0 ? 'up' : 'dn';
+  const show = i => { if (i < 0 || i >= rows.length) return; const r = rows[i];
+    $('cap1').innerHTML = '<b>' + r.y + '</b>: <span class="' + cls(r.r) + '">' + eur(e10k(r)) + ' (' + pct(r.r) + ')</span><br>dal ' + dmy(r.bd) + ' al ' + dmy(r.ed); };
+  function draw() {
+    const W = Math.round(svg.getBoundingClientRect().width) || 340; if (W === lastW) return; lastW = W;
+    const small = W < 520, H = small ? 250 : 330, m = { l: small ? 40 : 56, r: 6, t: 8, b: 28 };
+    const y = v => m.t + (yMax - v) / (yMax - yMin) * (H - m.t - m.b);
+    const n = rows.length, slot = (W - m.l - m.r) / n, bw = Math.max(slot * 0.7, 2);
+    geo = { m, slot };
+    let s = '<defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd48a"/><stop offset="1" stop-color="#0a9a55"/></linearGradient></defs>';
+    [-400, 0, 400, 800].forEach(t => {
+      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#9fb0d8' : '#dde4f3') + '"/>';
+      s += '<text x="' + (m.l - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" fill="#4a5a86" font-size="12" font-weight="600">' + nf.format(t) + '</text>';
+    });
+    const step = small ? 8 : 4;
+    rows.forEach((r, i) => {
+      const v = e10k(r), x = m.l + i * slot + (slot - bw) / 2, y0 = y(0), y1 = y(v);
+      s += '<rect x="' + x.toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(Math.abs(y1 - y0), 1.5).toFixed(1) + '" rx="1.5" fill="' + (v >= 0 ? 'url(#gp)' : '#e0354b') + '"/>';
+      if ((r.y - 1981) % step === 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#4a5a86" font-size="12" font-weight="600">' + r.y + '</text>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s;
+  }
+  const idx = ev => { const rc = svg.getBoundingClientRect(); return Math.floor((ev.clientX - rc.left - geo.m.l) / geo.slot); };
+  svg.addEventListener('pointerdown', ev => show(idx(ev)));
+  svg.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' || ev.buttons) show(idx(ev)); });
+  draw(); window.addEventListener('resize', draw);
 })();
 
 // text numbers
@@ -311,23 +392,29 @@ $('alltb').innerHTML = rows.slice().reverse().map(r =>
 // example prompts
 const IC = ['📈','🔀','🌪️','⏳','⚖️','🧾','🎛️','🔁','🧪','🎯'];
 const EX = [
-  ['Proiezioni a forchetta', 'Simula il mio portafoglio 60/40 con 500 euro al mese: scenari pessimo, medio e ottimo a 3, 5, 10 e 20 anni.'],
-  ['Rischio sequenza', 'Confronta un crollo all\'inizio e uno alla fine dei prelievi, e dimmi quale tasso di prelievo regge in entrambi i casi.'],
-  ['Stress test macro', 'Nel 2022 azioni e obbligazioni sono scese insieme. Dimmi quali asset hanno protetto di più il portafoglio.'],
-  ['Drawdown', 'Calcola il calo massimo e gli anni per recuperare su 100% azioni, 80/20 e un portafoglio difensivo.'],
-  ['PAC o ingresso unico', 'Confronta ingresso unico, PAC e Value Averaging sull\'S&P 500 su finestre da 12 a 36 mesi.'],
-  ['Costi e tasse', 'Rifai la simulazione al netto dei costi: fondo con TER 0,2% contro 1,5%, con imposta del 26% sulle plusvalenze.'],
-  ['Sensibilità', 'Fai variare un parametro alla volta (rendimento, volatilità, versamento, durata) e dimmi quale pesa di più.'],
-  ['Ribilanciamento', 'Confronta ribilanciamento annuale, trimestrale e a soglia del 5%: rendimento, rischio e numero di operazioni.'],
-  ['Anti-overfitting', 'Calibra la stagionalità del petrolio sul periodo 1990-2010 e verificala dal 2011 in poi.'],
-  ['Obiettivi multipli', 'Modella tre obiettivi, a 3, 7 e 20 anni, e stima la probabilità di successo di ciascuno.']
+  ['Portafoglio 60/40 a 20 anni', 'Scenari pessimo, medio e ottimo, con 500 € al mese', 'Simula il mio portafoglio 60/40 con 500 euro al mese: scenari pessimo, medio e ottimo a 3, 5, 10 e 20 anni.'],
+  ['Crollo all\'inizio o alla fine', 'Quale prelievo regge in entrambi i casi', 'Confronta un crollo all\'inizio e uno alla fine dei prelievi, e dimmi quale tasso di prelievo regge in entrambi i casi.'],
+  ['Il 2022, azioni e bond insieme', 'Quali asset hanno protetto di più', 'Nel 2022 azioni e obbligazioni sono scese insieme. Dimmi quali asset hanno protetto di più il portafoglio.'],
+  ['Quanto dura un drawdown', 'Calo massimo e anni per recuperare', 'Calcola il calo massimo e gli anni per recuperare su 100% azioni, 80/20 e un portafoglio difensivo.'],
+  ['PAC o ingresso unico', 'Sull\'S&P 500, su finestre da 12 a 36 mesi', 'Confronta ingresso unico, PAC e Value Averaging sull\'S&P 500 su finestre da 12 a 36 mesi.'],
+  ['Costi e tasse', 'Fondo con TER 0,2% contro 1,5% e imposta al 26%', 'Rifai la simulazione al netto dei costi: fondo con TER 0,2% contro 1,5%, con imposta del 26% sulle plusvalenze.'],
+  ['Cosa pesa di più', 'Rendimento, volatilità, versamento o durata', 'Fai variare un parametro alla volta (rendimento, volatilità, versamento, durata) e dimmi quale pesa di più.'],
+  ['Ribilanciamento', 'Annuale, trimestrale o a soglia del 5%', 'Confronta ribilanciamento annuale, trimestrale e a soglia del 5%: rendimento, rischio e numero di operazioni.'],
+  ['Test fuori campione', 'Stagionalità del petrolio, calibrata sul 1990-2010', 'Calibra la stagionalità del petrolio sul periodo 1990-2010 e verificala dal 2011 in poi.'],
+  ['Tre obiettivi insieme', 'A 3, 7 e 20 anni, con probabilità di successo', 'Modella tre obiettivi, a 3, 7 e 20 anni, e stima la probabilità di successo di ciascuno.']
 ];
-$('ex').innerHTML = EX.map((e, i) => '<div class="card"><div class="cat"><span class="ic">' + IC[i] + '</span>' + e[0] + '</div><div class="q">' + e[1] + '</div><button class="copy" data-i="' + i + '">Copia richiesta</button></div>').join('');
+$('ex').innerHTML = EX.map((e, i) => '<div class="card"><span class="ic">' + IC[i] + '</span><div class="tx"><div class="t">' + e[0] + '</div><div class="sb">' + e[1] + '</div></div><button class="copy" data-i="' + i + '">Copia</button></div>').join('');
+
+// tiles
+document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tile').forEach(x => x.classList.toggle('on', x === t));
+  document.querySelectorAll('.pn').forEach(x => x.hidden = x.dataset.k !== t.dataset.k);
+}));
 
 // copy buttons
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('button.copy'); if (!b) return;
-  const txt = b.dataset.copy || EX[+b.dataset.i][1];
+  const txt = b.dataset.copy || EX[+b.dataset.i][2];
   try { await navigator.clipboard.writeText(txt); } catch (e) {
     const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
     try { document.execCommand('copy'); } catch (_) {} t.remove();
